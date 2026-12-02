@@ -27,6 +27,65 @@ type DrawerStoryArgs = {
   side: DrawerSide;
 };
 
+// Props Storybook's docgen reads from `Drawer` that this story's args type
+// leaves out. Plumbing is hidden; the rest stays a docs-only row.
+const docgenOnlyArgTypes = {
+  onOpenChange: { table: { disable: true } },
+  onOpenChangeComplete: { table: { disable: true } },
+  onSnapPointChange: { table: { disable: true } },
+  actionsRef: { table: { disable: true } },
+  handle: { table: { disable: true } },
+  triggerId: { table: { disable: true } },
+  defaultTriggerId: { table: { disable: true } },
+  open: {
+    description: 'Whether the drawer is currently open.',
+    control: false,
+  },
+  defaultOpen: {
+    description:
+      'Whether the drawer is initially open.\nTo render a controlled drawer, use the `open` prop instead.',
+    control: false,
+  },
+  modal: {
+    description:
+      "Determines if the drawer enters a modal state when open. - `true`: user interaction is limited to just the drawer: focus is trapped, document page scroll is locked, and pointer interactions on outside elements are disabled. - `false`: user interaction with the rest of the document is allowed. - `'trap-focus'`: focus is trapped inside the drawer, but document page scroll is not locked and pointer interactions outside of it remain enabled.",
+    control: false,
+  },
+  disablePointerDismissal: {
+    description:
+      'Whether to prevent the drawer from closing on outside presses. For non-modal drawers, this also prevents the drawer from closing when focus moves outside of it.',
+    control: false,
+  },
+  children: {
+    description: 'The content of the drawer.',
+    control: false,
+  },
+  snapPoints: {
+    description:
+      "Snap points used to position the drawer. Use numbers between 0 and 1 to represent fractions of the viewport height, numbers greater than 1 as pixel values, or strings in `px`/`rem` units (for example, `'148px'` or `'30rem'`).",
+    control: false,
+  },
+  snapToSequentialPoints: {
+    description:
+      'Disables velocity-based snap skipping so drag distance determines the next snap point.',
+    control: false,
+  },
+  snapPoint: {
+    description:
+      'The currently active snap point. Use with `onSnapPointChange` to control the snap point.',
+    control: false,
+  },
+  defaultSnapPoint: {
+    description: 'The initial snap point value when uncontrolled.',
+    control: false,
+  },
+  swipeDirection: {
+    description:
+      "Lower-level Base UI swipe direction. Prefer `side` for app code unless you need to align with Base UI's direction naming.",
+    control: false,
+  },
+};
+
 const meta = {
   title: 'Components/Drawer',
   parameters: {
@@ -66,6 +125,7 @@ const meta = {
         defaultValue: { summary: 'auto' },
       },
     },
+    ...docgenOnlyArgTypes,
   },
 } satisfies Meta<DrawerStoryArgs>;
 

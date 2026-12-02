@@ -89,6 +89,12 @@ const meta = {
     onMonthChange: { table: { disable: true } },
     onRangeSelect: { table: { disable: true } },
     onSelect: { table: { disable: true } },
+    size: {
+      description:
+        'Size preset for the calendar. `default` is the only size today.',
+      control: false,
+      table: { defaultValue: { summary: 'default' } },
+    },
   },
 } satisfies Meta<typeof Calendar>;
 

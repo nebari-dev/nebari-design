@@ -246,6 +246,113 @@ function WorkspaceDataTable({
   );
 }
 
+// Props Storybook's docgen reads from `DataTable` that this story's args type
+// leaves out. Plumbing is hidden; the rest stays a docs-only row.
+const docgenOnlyArgTypes = {
+  className: { table: { disable: true } },
+  onRetry: { table: { disable: true } },
+  ariaLabel: {
+    description:
+      'Accessible name for the table. `Table` also derives the name of its horizontal scroll container from it.',
+    control: false,
+  },
+  columns: {
+    description: 'TanStack Table v9 column definitions.',
+    control: false,
+  },
+  data: {
+    description:
+      'Stable data array rendered, filtered, sorted, selected, and paginated.',
+    control: false,
+  },
+  getRowId: {
+    description: 'Returns a stable application id for each row.',
+    control: false,
+  },
+  getRowLabel: {
+    description:
+      'Names the row in its selection checkbox, as `Select {label}`. Without it the checkboxes fall back to the row\'s position ("Select row 1"), which repeats on every page and points at a different record after sorting, so pass something drawn from the row itself wherever one exists.',
+    control: false,
+  },
+  filterColumnId: {
+    description:
+      'Column id the toolbar search filters. Omit to hide the search input.',
+    control: false,
+  },
+  filterLabel: {
+    description:
+      'Accessible name for the toolbar search input. When omitted, it is derived from `filterPlaceholder` without a trailing ellipsis.',
+    control: false,
+  },
+  filterPlaceholder: {
+    description: 'Visible placeholder for the toolbar search input.',
+    control: false,
+  },
+  initialFilterValue: {
+    description:
+      'Search value the table starts with; it owns the value from then on.',
+    control: false,
+  },
+  initialPageIndex: {
+    description:
+      'Zero-based page the table starts on; it owns the page from then on.',
+    control: false,
+  },
+  initialPageSize: {
+    description: 'Rows per page until the rows-per-page selector changes it.',
+    control: false,
+  },
+  pageSizeOptions: {
+    description: 'Page sizes offered by the rows-per-page selector.',
+    control: false,
+  },
+  initialRowSelection: {
+    description:
+      'Rows selected on first render, keyed by `getRowId` — or by row index when `getRowId` is omitted, which is how TanStack keys rows by default.',
+    control: false,
+  },
+  toolbarActions: {
+    description:
+      'Extra toolbar controls, shown while no rows are selected — `selectionActions` takes over the toolbar once a selection exists.',
+    control: false,
+  },
+  selectionActions: {
+    description:
+      'Actions shown in place of `toolbarActions` once one or more rows are selected. Receives only the selected rows the active filter still shows.',
+    control: false,
+  },
+  loading: {
+    description:
+      'Replaces the rows with skeleton placeholders, marks the table `aria-busy`, disables the search and selection controls, and hides the pagination footer until loading finishes.',
+    control: false,
+  },
+  error: {
+    description:
+      'Any truthy value replaces the rows with the error state: pass a node to describe the failure, or `true` for the generic connection message.',
+    control: false,
+  },
+  emptyTitle: {
+    description: 'Empty-state heading when the unfiltered dataset has no rows.',
+    control: false,
+  },
+  emptyDescription: {
+    description: 'Empty-state supporting copy.',
+    control: false,
+  },
+  emptyAction: {
+    description: 'Optional empty-state call to action.',
+    control: false,
+  },
+  filteredEmptyTitle: {
+    description: 'Heading shown when active filters return no rows.',
+    control: false,
+  },
+  filteredEmptyDescription: {
+    description: 'Supporting copy shown when active filters return no rows.',
+    control: false,
+  },
+};
+
 const meta = {
   title: 'Components/Data Table',
   component: WorkspaceDataTable,
@@ -288,6 +395,7 @@ const meta = {
       control: 'boolean',
       table: { defaultValue: { summary: 'true' } },
     },
+    ...docgenOnlyArgTypes,
   },
 } satisfies Meta<DataTableStoryArgs>;
 

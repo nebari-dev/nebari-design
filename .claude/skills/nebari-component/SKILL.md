@@ -337,6 +337,18 @@ applied by every story under `Components/*`
      props (see rule 8). These stay visible in the props table because
      consumers need them.
 
+   Storybook 11's server-side docgen reads the component's full TypeScript
+   props, inherited Base UI props included. Every prop that meta does not
+   declare lands in the props table and in `Default`'s Controls, where an
+   unseeded one renders a "Set …" button. So give each inherited prop you
+   leave out of rule 2 an entry: `table: { disable: true }` for plumbing, or
+   `control: false` to keep it as a docs-only row with docgen's description.
+   When meta's args type is narrower than `component`'s props (a local
+   story-args type, or a hook demo), TypeScript rejects those keys, so put
+   them in a `docgenOnlyArgTypes` object spread into meta `argTypes`. Docgen
+   rows are invisible to `tests/story-controls.test.ts`; check the docs page
+   and `Default`'s Controls in the running Storybook.
+
    Never use either for per-story narrowing; that always uses
    `controls.include`.
 4. **`Default` is the playground.** Name it exactly `Default` and give it no

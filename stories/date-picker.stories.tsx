@@ -124,6 +124,12 @@ const meta = {
     onRangeChange: { table: { disable: true } },
     onTimeChange: { table: { disable: true } },
     onValueChange: { table: { disable: true } },
+    size: {
+      description:
+        'Size preset for the date picker. `default` is the only size today.',
+      control: false,
+      table: { defaultValue: { summary: 'default' } },
+    },
   },
   decorators: [
     // `defaultTime` is mount-only, so the key forces a remount when it changes.

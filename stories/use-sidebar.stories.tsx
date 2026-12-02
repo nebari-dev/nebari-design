@@ -105,6 +105,12 @@ function UseSidebarDemo(_props: UseSidebarDemoProps) {
   );
 }
 
+// Storybook's docgen documents this demo with `Sidebar`'s props, which the
+// demo does not take. Hide them so the table lists only the hook's rows.
+const docgenOnlyArgTypes = {
+  variant: { table: { disable: true } },
+};
+
 const meta = {
   title: 'Hooks/useSidebar',
   component: UseSidebarDemo,
@@ -164,6 +170,7 @@ const meta = {
         type: { summary: '() => void' },
       },
     },
+    ...docgenOnlyArgTypes,
   },
 } satisfies Meta<typeof UseSidebarDemo>;
 

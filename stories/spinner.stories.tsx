@@ -31,6 +31,7 @@ const meta = {
       control: 'text',
       table: { defaultValue: { summary: 'Loading' } },
     },
+    absoluteStrokeWidth: { table: { disable: true } },
   },
 } satisfies Meta<typeof Spinner>;
 

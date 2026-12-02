@@ -193,6 +193,13 @@ function CodeBlockContextMisuseDemo(_props: UseCodeBlockContextDemoProps) {
   );
 }
 
+// Storybook's docgen documents this demo with `CodeBlock`'s props, which the
+// demo does not take. Hide them so the table lists only the hook's rows.
+const docgenOnlyArgTypes = {
+  showCopyButton: { table: { disable: true } },
+  dark: { table: { disable: true } },
+};
+
 const meta = {
   title: 'Hooks/useCodeBlockContext',
   component: UseCodeBlockContextDemo,
@@ -229,6 +236,9 @@ const meta = {
       description:
         'The raw snippet passed to `CodeBlock`, shared so descendants read the text instead of receiving it as a prop.',
       control: false,
+      // Docgen marks this required because it reads `CodeBlock`'s props; the
+      // return value is always present, so drop the required marker.
+      type: { name: 'string', required: false },
       table: {
         category: 'useCodeBlockContext return',
         type: { summary: 'string' },
@@ -252,6 +262,7 @@ const meta = {
         type: { summary: 'boolean' },
       },
     },
+    ...docgenOnlyArgTypes,
   },
 } satisfies Meta<typeof UseCodeBlockContextDemo>;
 

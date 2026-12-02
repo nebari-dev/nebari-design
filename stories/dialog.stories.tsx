@@ -119,6 +119,17 @@ const meta = {
     portalProps: { table: { disable: true } },
     viewportClassName: { table: { disable: true } },
     overlayClassName: { table: { disable: true } },
+    initialFocus: {
+      description:
+        'Determines the element to focus when the dialog is opened. By default, focus moves to the first tabbable element inside the popup, except when the dialog is opened by touch — then the popup itself is focused to avoid opening the virtual keyboard.\n- `false`: Do not move focus.\n- `true`: Move focus based on the default behavior (first tabbable element or popup).\n- `RefObject`: Move focus to the ref element.\n- `function`: Called with the interaction type (`mouse`, `touch`, `pen`, or `keyboard`). Return an element to focus, `true` to use the default behavior, `null` to fall back to the default behavior, or `false`/`undefined` to do nothing.',
+      control: false,
+    },
+    finalFocus: {
+      description:
+        'Determines the element to focus when the dialog is closed.\n- `false`: Do not move focus.\n- `true`: Move focus based on the default behavior (trigger or previously focused element).\n- `RefObject`: Move focus to the ref element.\n- `function`: Called with the interaction type (`mouse`, `touch`, `pen`, or `keyboard`). Return an element to focus, `true` to use the default behavior, `null` to fall back to the default behavior, or `false`/`undefined` to do nothing.',
+      control: false,
+    },
+    style: { table: { disable: true } },
   },
   decorators: [
     // `defaultOpen` is mount-only, so the key forces a remount when it changes.

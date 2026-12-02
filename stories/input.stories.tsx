@@ -64,6 +64,13 @@ const meta = {
       table: { defaultValue: { summary: 'false' } },
     },
     className: { table: { disable: true } },
+    render: {
+      description:
+        "Allows you to replace the component's HTML element with a different tag, or compose it with another component. Accepts a `ReactElement` or a function that returns the element to render.",
+      control: false,
+    },
+    style: { table: { disable: true } },
+    onValueChange: { table: { disable: true } },
   },
   decorators: [
     // `defaultValue` is mount-only, so the key forces a remount when it changes.

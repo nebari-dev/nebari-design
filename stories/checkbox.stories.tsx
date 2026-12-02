@@ -139,6 +139,39 @@ const meta = {
         'Base UI render-prop composition. Swap the rendered element while preserving checkbox behavior, styling, and slot attributes.',
       control: false,
     },
+    id: { table: { disable: true } },
+    inputRef: { table: { disable: true } },
+    style: { table: { disable: true } },
+    nativeButton: { table: { disable: true } },
+    name: {
+      description: 'Identifies the field when a form is submitted.',
+      control: false,
+    },
+    form: {
+      description:
+        'Identifies the form that owns the hidden input. Useful when the checkbox is rendered outside the form.',
+      control: false,
+    },
+    readOnly: {
+      description:
+        'Whether the user should be unable to tick or untick the checkbox.',
+      control: false,
+    },
+    parent: {
+      description:
+        'Whether the checkbox controls a group of child checkboxes.\nMust be used in a [Checkbox Group](https://base-ui.com/react/components/checkbox-group).',
+      control: false,
+    },
+    uncheckedValue: {
+      description:
+        'The value submitted with the form when the checkbox is unchecked. By default, unchecked checkboxes do not submit any value, matching native checkbox behavior.',
+      control: false,
+    },
+    value: {
+      description:
+        'The checkbox\'s value. Identifies it within a [Checkbox Group](https://base-ui.com/react/components/checkbox-group), falling back to `name` when omitted. When submitting a form, a checked box submits `value`; with no `value`, it submits the native "on".',
+      control: false,
+    },
   },
   decorators: [
     // `defaultChecked` is mount-only, so the key forces a remount when it changes.

@@ -37,6 +37,28 @@ const meta = {
       control: false,
     },
     validate: { table: { disable: true } },
+    style: { table: { disable: true } },
+    actionsRef: { table: { disable: true } },
+    validationMode: {
+      description:
+        'Determines when the field should be validated. This takes precedence over the `validationMode` prop on `<Form>`.\n- `onSubmit`: triggers validation when the form is submitted, and re-validates on change after submission.\n- `onBlur`: triggers validation when the control loses focus.\n- `onChange`: triggers validation on every change to the control value.',
+      control: false,
+    },
+    validationDebounceTime: {
+      description:
+        'How long to wait between `validate` callbacks if `validationMode="onChange"` is used. Specified in milliseconds.',
+      control: false,
+    },
+    dirty: {
+      description:
+        "Whether the field's value has been changed from its initial value. Useful when the field state is controlled by an external library.",
+      control: false,
+    },
+    touched: {
+      description:
+        'Whether the field has been touched. Useful when the field state is controlled by an external library.',
+      control: false,
+    },
   },
 } satisfies Meta<typeof Field>;
 

@@ -72,6 +72,35 @@ const meta = {
         'Base UI render-prop composition. Swap the trigger element while preserving its behavior, styling, and slot attributes.',
       control: false,
     },
+    handle: { table: { disable: true } },
+    payload: { table: { disable: true } },
+    nativeButton: { table: { disable: true } },
+    style: { table: { disable: true } },
+    delay: {
+      description:
+        'How long to wait before the menu may be opened on hover. Specified in milliseconds.\nRequires the `openOnHover` prop.',
+      control: false,
+    },
+    closeDelay: {
+      description:
+        'How long to wait before closing the menu that was opened on hover. Specified in milliseconds.\nRequires the `openOnHover` prop.',
+      control: false,
+    },
+    openOnHover: {
+      description:
+        'Whether the menu should also open when the trigger is hovered.',
+      control: false,
+    },
+    loading: {
+      description:
+        'Renders a `Spinner`, sets `aria-busy`, and disables the button while an async action is in flight. The Spinner replaces the leading icon (or the whole content, for icon-only sizes).',
+      control: false,
+    },
+    loadingText: {
+      description:
+        'Optional label shown beside the Spinner while `loading`, replacing the button\'s normal content (e.g. `loadingText="Saving…"`). Ignored for icon-only sizes.',
+      control: false,
+    },
   },
 } satisfies Meta<typeof DropdownMenuTrigger>;
 
