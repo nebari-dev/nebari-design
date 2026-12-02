@@ -8,9 +8,23 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from '@/components/ui/accordion';
-import accordionMeta, {
-  Default as AccordionDefaultStory,
-} from '../stories/accordion.stories';
+import { Default as AccordionDefaultStory } from '../stories/accordion.stories';
+
+type DefaultArgs = Parameters<typeof AccordionDefaultStory.input.render>[0];
+
+/**
+ * Calls the Default story's render with its meta args plus `overrides`, the way
+ * Storybook does. The cast lets a test pass `undefined` for a seeded arg, as
+ * Storybook does when a select control is cleared.
+ */
+function renderDefaultStory(overrides: Partial<DefaultArgs>) {
+  const args = {
+    ...AccordionDefaultStory.meta.input.args,
+    ...overrides,
+  } as DefaultArgs;
+
+  return render(AccordionDefaultStory.input.render(args) as ReactNode);
+}
 
 /** Renders the common accordion fixture used by behavior tests. */
 function renderAccordion({
@@ -40,10 +54,11 @@ function renderAccordion({
 
 describe('Accordion', () => {
   it('documents the real defaultValue array in the playground source', async () => {
-    const transform = AccordionDefaultStory.parameters?.docs?.source?.transform;
+    const transform =
+      AccordionDefaultStory.input.parameters?.docs?.source?.transform;
     const source = await transform?.('', {
       args: {
-        ...accordionMeta.args,
+        ...AccordionDefaultStory.meta.input.args,
         defaultValue: 'first two items',
         multiple: false,
       },
@@ -58,16 +73,10 @@ describe('Accordion', () => {
   });
 
   it('enables multiple mode when the playground starts with two items open', () => {
-    const story = AccordionDefaultStory.render?.(
-      {
-        ...accordionMeta.args,
-        defaultValue: 'first two items',
-        multiple: false,
-      },
-      {} as never,
-    );
-
-    render(story as ReactNode);
+    renderDefaultStory({
+      defaultValue: 'first two items',
+      multiple: false,
+    });
 
     expect(
       screen.getByRole('region', { name: 'Is it accessible?' }),
@@ -76,23 +85,17 @@ describe('Accordion', () => {
   });
 
   it('handles Storybook clearing the defaultValue select', () => {
-    const story = AccordionDefaultStory.render?.(
-      { ...accordionMeta.args, defaultValue: undefined },
-      {} as never,
-    );
+    renderDefaultStory({
+      defaultValue: undefined,
+    });
 
-    expect(story).toBeDefined();
-    render(story as ReactNode);
     expect(screen.getAllByRole('button')).toHaveLength(3);
   });
 
   it('applies the playground headingLevel control to every trigger', () => {
-    const story = AccordionDefaultStory.render?.(
-      { ...accordionMeta.args, headingLevel: 2 },
-      {} as never,
-    );
-
-    render(story as ReactNode);
+    renderDefaultStory({
+      headingLevel: 2,
+    });
 
     for (const trigger of screen.getAllByRole('button')) {
       expect(trigger.closest('h2')).toBeInTheDocument();

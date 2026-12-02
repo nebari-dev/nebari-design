@@ -1,8 +1,8 @@
-import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Bell, Check, Circle, TrendingUp } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
+import preview from '../.storybook/preview';
 
-const meta = {
+const meta = preview.meta({
   title: 'Components/Badge',
   component: Badge,
   parameters: {
@@ -35,13 +35,9 @@ const meta = {
     },
     className: { table: { disable: true } },
   },
-} satisfies Meta<typeof Badge>;
+});
 
-export default meta;
-
-type Story = StoryObj<typeof meta>;
-
-export const Default: Story = {
+export const Default = meta.story({
   parameters: {
     docs: {
       description: {
@@ -49,9 +45,9 @@ export const Default: Story = {
       },
     },
   },
-};
+});
 
-export const Variants: Story = {
+export const Variants = meta.story({
   parameters: {
     controls: { include: [] },
     docs: {
@@ -70,9 +66,9 @@ export const Variants: Story = {
       <Badge variant="ghost">Ghost</Badge>
     </div>
   ),
-};
+});
 
-export const WithLeadingIcon: Story = {
+export const WithLeadingIcon = meta.story({
   name: 'With leading icon',
   parameters: {
     controls: { include: [] },
@@ -99,9 +95,9 @@ export const WithLeadingIcon: Story = {
       </Badge>
     </div>
   ),
-};
+});
 
-export const WithTrailingIcon: Story = {
+export const WithTrailingIcon = meta.story({
   name: 'With trailing icon',
   parameters: {
     controls: { include: [] },
@@ -128,9 +124,9 @@ export const WithTrailingIcon: Story = {
       </Badge>
     </div>
   ),
-};
+});
 
-export const AsLink: Story = {
+export const AsLink = meta.story({
   name: 'Render as link',
   parameters: {
     controls: { include: [] },
@@ -146,4 +142,4 @@ export const AsLink: Story = {
       nebari.dev
     </Badge>
   ),
-};
+});

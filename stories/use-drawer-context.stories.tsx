@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react-vite';
+import type { ArgTypes } from '@storybook/react-vite';
 import { Fragment, useState } from 'react';
 import { expect, userEvent, waitFor, within } from 'storybook/test';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
@@ -17,6 +17,7 @@ import {
   DrawerTrigger,
   useDrawerContext,
 } from '@/components/ui/drawer';
+import preview from '../.storybook/preview';
 
 const SIDES: DrawerSide[] = ['right', 'bottom', 'left', 'top'];
 
@@ -232,9 +233,9 @@ const docgenOnlyArgTypes = {
   snapPoint: { table: { disable: true } },
   defaultSnapPoint: { table: { disable: true } },
   onSnapPointChange: { table: { disable: true } },
-};
+} satisfies ArgTypes;
 
-const meta = {
+const meta = preview.meta({
   title: 'Hooks/useDrawerContext',
   component: UseDrawerContextDemo,
   parameters: {
@@ -316,13 +317,9 @@ const meta = {
     },
     ...docgenOnlyArgTypes,
   },
-} satisfies Meta<typeof UseDrawerContextDemo>;
+});
 
-export default meta;
-
-type Story = StoryObj<typeof meta>;
-
-export const Default: Story = {
+export const Default = meta.story({
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     const page = within(canvasElement.ownerDocument.body);
@@ -412,9 +409,9 @@ export const Default: Story = {
       { timeout: 1000 },
     );
   },
-};
+});
 
-export const OutsideRoot: Story = {
+export const OutsideRoot = meta.story({
   name: 'Outside root',
   parameters: {
     docs: {
@@ -442,4 +439,4 @@ export const OutsideRoot: Story = {
     );
     await expect(canvas.queryByTestId('context-error')).not.toBeInTheDocument();
   },
-};
+});

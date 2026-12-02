@@ -1,5 +1,5 @@
-import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useEffect, useState } from 'react';
+import preview from '../.storybook/preview';
 
 /**
  * Reads a CSS custom property's authored value off the document root and keeps
@@ -379,7 +379,7 @@ function RampRow({
   );
 }
 
-const meta = {
+const meta = preview.meta({
   title: 'Style Guide/Colors',
   // Opt out of the globally-enabled autodocs page; these are visual reference
   // stories, browsed directly rather than through a generated Docs entry.
@@ -399,13 +399,9 @@ const meta = {
       },
     },
   },
-} satisfies Meta;
+});
 
-export default meta;
-
-type Story = StoryObj<typeof meta>;
-
-export const SemanticTokens: Story = {
+export const SemanticTokens = meta.story({
   name: 'Semantic tokens',
   parameters: {
     docs: {
@@ -426,9 +422,9 @@ export const SemanticTokens: Story = {
       ))}
     </div>
   ),
-};
+});
 
-export const Primitives: Story = {
+export const Primitives = meta.story({
   name: 'Primitives',
   parameters: {
     docs: {
@@ -463,4 +459,4 @@ export const Primitives: Story = {
       </section>
     </div>
   ),
-};
+});

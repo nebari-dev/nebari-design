@@ -1,4 +1,3 @@
-import type { Meta, StoryObj } from '@storybook/react-vite';
 import { CircleAlert, CircleCheck, Info, TriangleAlert, X } from 'lucide-react';
 import { useRef, useState } from 'react';
 import {
@@ -9,6 +8,7 @@ import {
   AlertTitle,
 } from '@/components/ui/alert';
 import { Button } from '@/components/ui/button';
+import preview from '../.storybook/preview';
 
 type AlertStoryArgs = Omit<AlertProps, 'role'> & {
   role: 'auto' | 'status' | 'alert';
@@ -21,7 +21,7 @@ const ALERT_ROLE_BY_KEY: Record<string, AlertProps['role']> = {
   alert: 'alert',
 };
 
-const meta = {
+const meta = preview.type<{ args: AlertStoryArgs }>().meta({
   title: 'Components/Alert',
   component: Alert,
   parameters: {
@@ -62,13 +62,9 @@ const meta = {
     },
     className: { table: { disable: true } },
   },
-} satisfies Meta<AlertStoryArgs>;
+});
 
-export default meta;
-
-type Story = StoryObj<typeof meta>;
-
-export const Default: Story = {
+export const Default = meta.story({
   parameters: {
     docs: {
       description: {
@@ -86,9 +82,9 @@ export const Default: Story = {
       </AlertDescription>
     </Alert>
   ),
-};
+});
 
-export const Variants: Story = {
+export const Variants = meta.story({
   parameters: {
     controls: { include: [] },
     docs: {
@@ -132,9 +128,9 @@ export const Variants: Story = {
       </Alert>
     </div>
   ),
-};
+});
 
-export const TitleOnly: Story = {
+export const TitleOnly = meta.story({
   name: 'Title only',
   parameters: {
     controls: { include: [] },
@@ -151,9 +147,9 @@ export const TitleOnly: Story = {
       <AlertTitle>Conda environment created successfully</AlertTitle>
     </Alert>
   ),
-};
+});
 
-export const WithoutIcon: Story = {
+export const WithoutIcon = meta.story({
   name: 'Without icon',
   parameters: {
     controls: { include: [] },
@@ -172,9 +168,9 @@ export const WithoutIcon: Story = {
       </AlertDescription>
     </Alert>
   ),
-};
+});
 
-export const WithAction: Story = {
+export const WithAction = meta.story({
   name: 'With action',
   parameters: {
     controls: { include: [] },
@@ -199,9 +195,9 @@ export const WithAction: Story = {
       </AlertAction>
     </Alert>
   ),
-};
+});
 
-export const Dismissible: Story = {
+export const Dismissible = meta.story({
   args: { variant: 'success' },
   parameters: {
     controls: { include: [] },
@@ -260,4 +256,4 @@ export const Dismissible: Story = {
       </Alert>
     );
   },
-};
+});

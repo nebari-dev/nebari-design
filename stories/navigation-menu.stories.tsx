@@ -1,4 +1,3 @@
-import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Bell, Home, Settings, User } from 'lucide-react';
 import { expect, userEvent, within } from 'storybook/test';
 import { DropdownMenuItem } from '@/components/ui/dropdown-menu';
@@ -9,8 +8,9 @@ import {
   NavDropdownMenu,
   NavLink,
 } from '@/components/ui/navigation-menu';
+import preview from '../.storybook/preview';
 
-const meta = {
+const meta = preview.meta({
   title: 'Components/Navigation Menu',
   component: NavLink,
   parameters: {
@@ -63,18 +63,13 @@ const meta = {
       table: { defaultValue: { summary: '<a href="/" />' } },
     },
   },
-} satisfies Meta<typeof NavLink>;
-
-export default meta;
-
-type Story = StoryObj<typeof meta>;
+});
 type CompleteNavbarArgs = {
   activeItem: 'Dashboard' | 'Projects' | 'Reports';
   showAccount: boolean;
   showNotifications: boolean;
   showSettings: boolean;
 };
-type CompleteNavbarStory = StoryObj<CompleteNavbarArgs>;
 
 function SettingsMenu() {
   return (
@@ -108,11 +103,11 @@ function NotificationsMenu() {
   );
 }
 
-export const Default: Story = {
+export const Default = meta.story({
   render: (args) => <NavLink icon={<Home />} {...args} />,
-};
+});
 
-export const SettingsDropdown: Story = {
+export const SettingsDropdown = meta.story({
   name: 'Settings dropdown',
   parameters: { controls: { include: [] } },
   render: (_args) => <SettingsMenu />,
@@ -131,9 +126,9 @@ export const SettingsDropdown: Story = {
       page.getByRole('menuitem', { name: 'Dark mode' }),
     ).toHaveAttribute('data-highlighted', '');
   },
-};
+});
 
-export const NavItemVariants: Story = {
+export const NavItemVariants = meta.story({
   name: 'Nav item variants',
   parameters: { controls: { include: [] } },
   render: (_args) => (
@@ -157,9 +152,9 @@ export const NavItemVariants: Story = {
       </NavDropdownMenu>
     </div>
   ),
-};
+});
 
-export const CompleteNavbar: CompleteNavbarStory = {
+export const CompleteNavbar = meta.type<{ args: CompleteNavbarArgs }>().story({
   name: 'Complete navbar',
   args: {
     activeItem: 'Dashboard',
@@ -245,4 +240,4 @@ export const CompleteNavbar: CompleteNavbarStory = {
       </MenuBar>
     </div>
   ),
-};
+});

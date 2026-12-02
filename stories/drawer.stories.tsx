@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react-vite';
+import type { ArgTypes } from '@storybook/react-vite';
 import { expect, userEvent, waitFor, within } from 'storybook/test';
 import { Button } from '@/components/ui/button';
 import {
@@ -13,6 +13,7 @@ import {
   DrawerTitle,
   DrawerTrigger,
 } from '@/components/ui/drawer';
+import preview from '../.storybook/preview';
 
 // `auto` keeps the per-side default (shown for bottom) reachable from the knob.
 const SWIPE_HANDLE_BY_KEY = {
@@ -84,9 +85,9 @@ const docgenOnlyArgTypes = {
       "Lower-level Base UI swipe direction. Prefer `side` for app code unless you need to align with Base UI's direction naming.",
     control: false,
   },
-};
+} satisfies ArgTypes;
 
-const meta = {
+const meta = preview.type<{ args: DrawerStoryArgs }>().meta({
   title: 'Components/Drawer',
   parameters: {
     layout: 'centered',
@@ -127,11 +128,7 @@ const meta = {
     },
     ...docgenOnlyArgTypes,
   },
-} satisfies Meta<DrawerStoryArgs>;
-
-export default meta;
-
-type Story = StoryObj<DrawerStoryArgs>;
+});
 
 const LONG_CONTENT_SECTIONS = [
   [
@@ -250,7 +247,7 @@ function DrawerExample({
   );
 }
 
-export const Default: Story = {
+export const Default = meta.story({
   render: (args) => <DrawerExample {...args} />,
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
@@ -282,9 +279,9 @@ export const Default: Story = {
       await page.findByRole('dialog', { name: 'Panel title' }),
     );
   },
-};
+});
 
-export const BottomSheet: Story = {
+export const BottomSheet = meta.story({
   name: 'Bottom sheet',
   parameters: { controls: { include: [] } },
   args: {
@@ -298,9 +295,9 @@ export const BottomSheet: Story = {
       title="Filter results"
     />
   ),
-};
+});
 
-export const LongContent: Story = {
+export const LongContent = meta.story({
   name: 'Long content',
   parameters: { controls: { include: [] } },
   render: ({ showCloseButton, showSwipeHandle, side }) => (
@@ -364,9 +361,9 @@ export const LongContent: Story = {
     await expectDrawerOpen(drawer);
     await expect(page.getByRole('button', { name: 'Approve' })).toBeVisible();
   },
-};
+});
 
-export const NestedDrawer: Story = {
+export const NestedDrawer = meta.story({
   name: 'Multi nested drawer',
   parameters: { controls: { include: [] } },
   render: ({ showCloseButton, showSwipeHandle, side }) => (
@@ -511,4 +508,4 @@ export const NestedDrawer: Story = {
       await page.findByRole('dialog', { name: 'Rebuild policy' }),
     );
   },
-};
+});

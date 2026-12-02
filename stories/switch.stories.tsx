@@ -1,8 +1,8 @@
-import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Field, FieldDescription, FieldLabel } from '@/components/ui/field';
 import { Switch } from '@/components/ui/switch';
+import preview from '../.storybook/preview';
 
-const meta = {
+const meta = preview.meta({
   title: 'Components/Switch',
   component: Switch,
   parameters: { layout: 'centered' },
@@ -84,28 +84,24 @@ const meta = {
     // `defaultChecked` is mount-only, so the key forces a remount when it changes.
     (Story, { args }) => <Story key={String(args.defaultChecked)} />,
   ],
-} satisfies Meta<typeof Switch>;
+});
 
-export default meta;
+export const Default = meta.story();
 
-type Story = StoryObj<typeof meta>;
-
-export const Default: Story = {};
-
-export const Off: Story = {
+export const Off = meta.story({
   args: { defaultChecked: false },
   parameters: { controls: { include: [] } },
-};
+});
 
-export const Disabled: Story = {
+export const Disabled = meta.story({
   args: { defaultChecked: true, disabled: true },
   parameters: { controls: { include: [] } },
-};
+});
 
-export const DisabledOff: Story = {
+export const DisabledOff = meta.story({
   args: { defaultChecked: false, disabled: true },
   parameters: { controls: { include: [] } },
-};
+});
 
 /**
  * Compose the switch with a label and optional description. `Field` is the
@@ -113,7 +109,7 @@ export const DisabledOff: Story = {
  * accessible name and links `FieldDescription` via `aria-describedby`, so no
  * manual `id` / `aria-labelledby` wiring is needed.
  */
-export const WithLabel: Story = {
+export const WithLabel = meta.story({
   parameters: { controls: { include: [] } },
   // `Field` supplies the accessible name, so `aria-label` is dropped here.
   render: ({ 'aria-label': _ariaLabel, ...args }) => (
@@ -127,13 +123,13 @@ export const WithLabel: Story = {
       <Switch {...args} />
     </Field>
   ),
-};
+});
 
 /**
  * The "Box" style from the spec — the entire bordered card is the label, so
  * clicking anywhere toggles the switch.
  */
-export const Box: Story = {
+export const Box = meta.story({
   parameters: { controls: { include: [] } },
   render: ({ 'aria-label': _ariaLabel, ...args }) => (
     <Field>
@@ -143,4 +139,4 @@ export const Box: Story = {
       </FieldLabel>
     </Field>
   ),
-};
+});

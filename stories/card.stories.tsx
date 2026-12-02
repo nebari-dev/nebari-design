@@ -1,4 +1,3 @@
-import type { Meta, StoryObj } from '@storybook/react-vite';
 import { ArrowRight, CalendarDays } from 'lucide-react';
 import type * as React from 'react';
 import { Badge } from '@/components/ui/badge';
@@ -14,13 +13,14 @@ import {
 } from '@/components/ui/card';
 import { Field, FieldLabel } from '@/components/ui/field';
 import { Input } from '@/components/ui/input';
+import preview from '../.storybook/preview';
 
 type CardStoryArgs = React.ComponentProps<typeof Card> & {
   showFooter?: boolean;
   showHeader?: boolean;
 };
 
-const meta = {
+const meta = preview.type<{ args: CardStoryArgs }>().meta({
   title: 'Components/Card',
   component: Card,
   parameters: {
@@ -61,11 +61,7 @@ const meta = {
       control: false,
     },
   },
-} satisfies Meta<CardStoryArgs>;
-
-export default meta;
-
-type Story = StoryObj<CardStoryArgs>;
+});
 
 const singleCardClassName = 'w-[min(calc(100vw-3rem),22.5rem)] min-w-0';
 const rowCardClassName = 'w-full min-w-0';
@@ -78,7 +74,7 @@ const transparentMediaImage =
   '%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 9"%3E' +
   '%3C/svg%3E';
 
-export const Default: Story = {
+export const Default = meta.story({
   render: ({ showFooter, showHeader, ...args }) => (
     <Card {...args} className={singleCardClassName}>
       {showHeader && (
@@ -124,9 +120,9 @@ export const Default: Story = {
       )}
     </Card>
   ),
-};
+});
 
-export const Sizes: Story = {
+export const Sizes = meta.story({
   name: 'Size',
   parameters: { controls: { include: [] } },
   render: (_args) => (
@@ -165,9 +161,9 @@ export const Sizes: Story = {
       </Card>
     </div>
   ),
-};
+});
 
-export const WithAction: Story = {
+export const WithAction = meta.story({
   name: 'With action',
   parameters: { controls: { include: [] } },
   render: ({ showFooter: _showFooter, showHeader: _showHeader, ...args }) => (
@@ -199,9 +195,9 @@ export const WithAction: Story = {
       </CardFooter>
     </Card>
   ),
-};
+});
 
-export const HeaderExamples: Story = {
+export const HeaderExamples = meta.story({
   name: 'Header examples',
   parameters: { controls: { include: [] } },
   render: ({ showFooter: _showFooter, showHeader: _showHeader, ...args }) => (
@@ -233,9 +229,9 @@ export const HeaderExamples: Story = {
       </Card>
     </div>
   ),
-};
+});
 
-export const FooterExamples: Story = {
+export const FooterExamples = meta.story({
   name: 'Footer examples',
   parameters: { controls: { include: [] } },
   render: ({ showFooter: _showFooter, showHeader: _showHeader, ...args }) => (
@@ -277,9 +273,9 @@ export const FooterExamples: Story = {
       </Card>
     </div>
   ),
-};
+});
 
-export const CustomSpacing: Story = {
+export const CustomSpacing = meta.story({
   name: 'Custom spacing',
   parameters: { controls: { include: [] } },
   render: (_args) => (
@@ -312,9 +308,9 @@ export const CustomSpacing: Story = {
       ))}
     </div>
   ),
-};
+});
 
-export const EdgeToEdgeContent: Story = {
+export const EdgeToEdgeContent = meta.story({
   name: 'Edge-to-edge content',
   parameters: { controls: { include: [] } },
   render: ({ showFooter: _showFooter, showHeader: _showHeader, ...args }) => (
@@ -343,4 +339,4 @@ export const EdgeToEdgeContent: Story = {
       </CardFooter>
     </Card>
   ),
-};
+});

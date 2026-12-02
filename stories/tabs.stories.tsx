@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react-vite';
+import type { ArgTypes } from '@storybook/react-vite';
 import { BarChart3, Code2, Eye, Settings } from 'lucide-react';
 import type { ComponentProps } from 'react';
 import {
@@ -8,6 +8,7 @@ import {
   TabsPanel,
   TabsTab,
 } from '@/components/ui/tabs';
+import preview from '../.storybook/preview';
 
 type TabsVariant = NonNullable<ComponentProps<typeof TabsList>['variant']>;
 
@@ -30,9 +31,9 @@ const docgenOnlyArgTypes = {
       "Allows you to replace the component's HTML element with a different tag, or compose it with another component. Accepts a `ReactElement` or a function that returns the element to render.",
     control: false,
   },
-};
+} satisfies ArgTypes;
 
-const meta = {
+const meta = preview.type<{ args: TabsStoryArgs }>().meta({
   title: 'Components/Tabs',
   component: Tabs,
   parameters: {
@@ -101,11 +102,7 @@ const meta = {
     // `defaultValue` is mount-only, so the key forces a remount when it changes.
     (Story, { args }) => <Story key={String(args.defaultValue)} />,
   ],
-} satisfies Meta<TabsStoryArgs>;
-
-export default meta;
-
-type Story = StoryObj<TabsStoryArgs>;
+});
 
 function PanelCard({ children, title }: { children: string; title: string }) {
   return (
@@ -188,7 +185,7 @@ function ExampleTabs({
   );
 }
 
-export const Default: Story = {
+export const Default = meta.story({
   parameters: {
     docs: {
       description: {
@@ -198,9 +195,9 @@ export const Default: Story = {
     },
   },
   render: (args) => <ExampleTabs {...args} />,
-};
+});
 
-export const Underline: Story = {
+export const Underline = meta.story({
   args: { variant: 'underline' },
   parameters: {
     controls: { include: [] },
@@ -212,9 +209,9 @@ export const Underline: Story = {
     },
   },
   render: (args) => <ExampleTabs {...args} />,
-};
+});
 
-export const Vertical: Story = {
+export const Vertical = meta.story({
   args: { orientation: 'vertical' },
   parameters: {
     controls: { include: [] },
@@ -226,9 +223,9 @@ export const Vertical: Story = {
     },
   },
   render: (args) => <ExampleTabs {...args} />,
-};
+});
 
-export const Disabled: Story = {
+export const Disabled = meta.story({
   args: { disabled: true },
   parameters: {
     controls: { include: [] },
@@ -240,9 +237,9 @@ export const Disabled: Story = {
     },
   },
   render: (args) => <ExampleTabs {...args} />,
-};
+});
 
-export const Icons: Story = {
+export const Icons = meta.story({
   args: { icons: true },
   parameters: {
     controls: { include: [] },
@@ -254,4 +251,4 @@ export const Icons: Story = {
     },
   },
   render: (args) => <ExampleTabs {...args} />,
-};
+});

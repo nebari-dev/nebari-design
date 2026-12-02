@@ -1,10 +1,10 @@
-import type { Meta, StoryObj } from '@storybook/react-vite';
 import {
   CodeBlock,
   CodeBlockBody,
   CodeBlockCopyButton,
   CodeBlockHeader,
 } from '@/components/ui/code-block';
+import preview from '../.storybook/preview';
 
 const basicSnippet = `pnpm dlx shadcn@latest add @nebari/code-block`;
 
@@ -25,7 +25,7 @@ const manyLinesSnippet = Array.from(
 
 const longLineSnippet = `export const config = { retries: 3, timeout: 30000, endpoint: 'https://api.example.com/v1/resource', headers: { 'x-api-key': 'REPLACE_ME' } };`;
 
-const meta = {
+const meta = preview.meta({
   title: 'Components/Code Block',
   component: CodeBlock,
   parameters: {
@@ -73,13 +73,9 @@ const meta = {
     },
     className: { table: { disable: true } },
   },
-} satisfies Meta<typeof CodeBlock>;
+});
 
-export default meta;
-
-type Story = StoryObj<typeof meta>;
-
-export const Default: Story = {
+export const Default = meta.story({
   parameters: {
     docs: {
       description: {
@@ -93,9 +89,9 @@ export const Default: Story = {
       <CodeBlockBody />
     </CodeBlock>
   ),
-};
+});
 
-export const HorizontalScroll: Story = {
+export const HorizontalScroll = meta.story({
   name: 'Horizontal scroll',
   args: { code: longLineSnippet },
   parameters: {
@@ -115,9 +111,9 @@ export const HorizontalScroll: Story = {
       <CodeBlockBody />
     </CodeBlock>
   ),
-};
+});
 
-export const WithHeader: Story = {
+export const WithHeader = meta.story({
   name: 'With header',
   parameters: {
     controls: { include: [] },
@@ -138,9 +134,9 @@ export const WithHeader: Story = {
       <CodeBlockBody />
     </CodeBlock>
   ),
-};
+});
 
-export const WithLineNumbers: Story = {
+export const WithLineNumbers = meta.story({
   name: 'With line numbers',
   args: {
     code: multiLineSnippet,
@@ -164,9 +160,9 @@ export const WithLineNumbers: Story = {
       <CodeBlockBody />
     </CodeBlock>
   ),
-};
+});
 
-export const MaxLines: Story = {
+export const MaxLines = meta.story({
   name: 'Max lines',
   args: {
     code: manyLinesSnippet,
@@ -190,9 +186,9 @@ export const MaxLines: Story = {
       <CodeBlockBody maxLines={8} />
     </CodeBlock>
   ),
-};
+});
 
-export const Dark: Story = {
+export const Dark = meta.story({
   args: {
     code: multiLineSnippet,
     showLineNumbers: true,
@@ -216,4 +212,4 @@ export const Dark: Story = {
       <CodeBlockBody />
     </CodeBlock>
   ),
-};
+});

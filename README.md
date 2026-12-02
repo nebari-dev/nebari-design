@@ -200,7 +200,9 @@ bun run storybook
 
 The dev server runs at <http://localhost:6006>. Stories live in the top-level
 `stories/` directory, including MDX docs pages and component stories named
-`*.stories.tsx`. Storybook uses the same Tailwind v4 setup and `@/*` /
+`*.stories.tsx`. Stories are written in CSF 4: each file builds its meta with
+`preview.meta()` from `.storybook/preview.ts` and exports stories made by
+`meta.story()`. Storybook uses the same Tailwind v4 setup and `@/*` /
 `@/components/ui/*` aliases as the registry source, so imports resolve the same
 way they do in tests and builds.
 

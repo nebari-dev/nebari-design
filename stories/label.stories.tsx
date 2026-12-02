@@ -1,8 +1,8 @@
-import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
+import preview from '../.storybook/preview';
 
-const meta = {
+const meta = preview.meta({
   title: 'Components/Label',
   component: Label,
   parameters: { layout: 'centered' },
@@ -19,16 +19,12 @@ const meta = {
     },
     className: { table: { disable: true } },
   },
-} satisfies Meta<typeof Label>;
+});
 
-export default meta;
-
-type Story = StoryObj<typeof meta>;
-
-export const Default: Story = {};
+export const Default = meta.story();
 
 /** Paired with an `Input` via `htmlFor` / `id` for standalone use. */
-export const WithInput: Story = {
+export const WithInput = meta.story({
   args: { children: 'Username' },
   // `htmlFor` stays pinned to the input's `id` — that pairing is the story.
   parameters: { controls: { include: [] } },
@@ -38,4 +34,4 @@ export const WithInput: Story = {
       <Input id="username" placeholder="JaneDoe" />
     </div>
   ),
-};
+});

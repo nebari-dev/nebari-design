@@ -1,4 +1,3 @@
-import type { Meta, StoryObj } from '@storybook/react-vite';
 import { CircleHelpIcon, CopyIcon } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import {
@@ -7,8 +6,9 @@ import {
   TooltipProvider,
   TooltipTrigger,
 } from '@/components/ui/tooltip';
+import preview from '../.storybook/preview';
 
-const meta = {
+const meta = preview.meta({
   title: 'Components/Tooltip',
   component: TooltipContent,
   args: {
@@ -79,15 +79,11 @@ const meta = {
       },
     },
   },
-} satisfies Meta<typeof TooltipContent>;
-
-export default meta;
-
-type Story = StoryObj<typeof meta>;
+});
 
 const triggerButtonClassName = 'min-w-24 leading-none';
 
-export const Default: Story = {
+export const Default = meta.story({
   render: ({ children, ...args }) => (
     <Tooltip>
       <TooltipTrigger
@@ -98,9 +94,9 @@ export const Default: Story = {
       <TooltipContent {...args}>{children}</TooltipContent>
     </Tooltip>
   ),
-};
+});
 
-export const Sides: Story = {
+export const Sides = meta.story({
   parameters: {
     controls: {
       include: [],
@@ -124,9 +120,9 @@ export const Sides: Story = {
       ))}
     </div>
   ),
-};
+});
 
-export const SupplementalInfo: Story = {
+export const SupplementalInfo = meta.story({
   name: 'Supplemental info',
   parameters: { controls: { include: [] } },
   render: ({ children: _children, ...args }) => (
@@ -147,9 +143,9 @@ export const SupplementalInfo: Story = {
       </Tooltip>
     </div>
   ),
-};
+});
 
-export const WithShortcut: Story = {
+export const WithShortcut = meta.story({
   name: 'With shortcut',
   parameters: { controls: { include: [] } },
   render: ({ children: _children, ...args }) => (
@@ -166,9 +162,9 @@ export const WithShortcut: Story = {
       </TooltipContent>
     </Tooltip>
   ),
-};
+});
 
-export const Focus: Story = {
+export const Focus = meta.story({
   parameters: { controls: { include: [] } },
   render: ({ children: _children, ...args }) => (
     <Tooltip>
@@ -183,4 +179,4 @@ export const Focus: Story = {
       </TooltipContent>
     </Tooltip>
   ),
-};
+});

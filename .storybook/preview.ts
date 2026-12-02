@@ -1,16 +1,18 @@
-import type { Preview } from '@storybook/react-vite';
+import { definePreview } from '@storybook/react-vite';
 import { addons } from 'storybook/preview-api';
 // Brand webfonts referenced by the `--font-sans` / `--font-mono` tokens.
-import '@fontsource-variable/geist';
+import '@fontsource-variable/geist/index.css';
 import '@fontsource/ibm-plex-mono/400.css';
 import '@fontsource/ibm-plex-mono/500.css';
 import '../registry/nebari/globals.css';
 import './preview.css';
+import addonA11y from '@storybook/addon-a11y';
+import addonDocs from '@storybook/addon-docs';
 import { syncPreviewTheme } from './theme';
 
 syncPreviewTheme(addons.getChannel());
 
-const preview: Preview = {
+export default definePreview({
   // Enables an autodocs page (with the "Show code" source snippet) for every
   // component, generated from its stories.
   tags: ['autodocs'],
@@ -48,6 +50,5 @@ const preview: Preview = {
       },
     },
   },
-};
-
-export default preview;
+  addons: [addonDocs(), addonA11y()],
+});
