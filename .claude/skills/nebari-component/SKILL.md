@@ -307,16 +307,24 @@ A component that references motion tokens (`--duration-*`, `--ease-*`,
 
 Create `stories/<name>.stories.tsx` (CSF 4, one story per meaningful variant).
 
-### CSF 4 format (required)
+Invoke Storybook's **`/write-stories`** skill first for the general mechanics:
+CSF Factories (`preview.meta()` / `meta.story()`, no `Meta` or `StoryObj`),
+`play` functions, and mocks. Before reusing another registry component in a
+story, look it up with **`/component-docs`**. This section keeps only the house
+rules, and they win where the two differ:
 
-Stories use Storybook's CSF factories. `.storybook/preview.ts` exports
-`definePreview({...})`; a story file imports it, builds meta with
-`preview.meta({...})`, and exports each story as `meta.story({...})`. Meta and
-stories are type-checked against the component's props and the preview's addons
-(`a11y`, `docs` parameters included), so there is no `satisfies Meta`,
-`StoryObj`, or `type Story`. There is no `export default meta` either: Storybook
-finds the meta through the stories. `tests/story-controls.test.ts` fails on
-any export that is not a `meta.story()` story.
+- Stories live in top-level `stories/`, never next to the component.
+- Set an explicit `title`: `Components/<Name>`, or `Hooks/<hookName>` for hook
+  pages. `write-stories` says to leave it out; we keep it so the sidebar groups
+  stay stable when files are renamed.
+- No `ai-generated` or `needs-work` tags.
+- Run Storybook's CLI with `bunx`, not `npx`.
+
+### CSF 4 house rules (required)
+
+There is no `export default meta`: Storybook finds the meta through the stories,
+and `tests/story-controls.test.ts` fails on any export that is not a
+`meta.story()` story.
 
 - **Story-args types** (rule 7) go through
   `preview.type<{ args: NameStoryArgs }>().meta({...})`. CSF 4 rejects meta
@@ -662,3 +670,11 @@ bun run test             # vitest suite passes, coverage ≥ 80%
 All four must pass. `bun run check:fix` will auto-organize imports and apply
 formatting (single quotes, semicolons, trailing commas, 2-space indent), so don't
 hand-fuss the import order — write the code and let Biome sort it.
+
+While iterating on stories, Storybook's **`/test-stories`** skill gives a faster
+loop: `bunx storybook tools test run stories/<name>.stories.tsx`, or
+`bunx storybook tools test run --changed main` for every story your branch
+affects. It runs the a11y checks too. It does not replace the gate above.
+
+When the change is visible, offer the **`/ui-review`** skill: it builds a review
+page of the affected stories on the running dev server.

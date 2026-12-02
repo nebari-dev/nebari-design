@@ -178,6 +178,13 @@ component to the registry — the component file pattern (`cva` variants,
 gate. Any contributor using Claude Code gets it automatically; invoke it with
 `/nebari-component` or just ask to "add a `<X>` component to the registry".
 
+The repo also commits Storybook 11's agent skills (`component-docs`,
+`write-stories`, `test-stories`, `ui-review`, and the setup skills) under
+`.claude/skills/` and `.agents/skills/`, pinned in `skills-lock.json`.
+`storybook upgrade` keeps them current. `nebari-component` points to them for
+general Storybook steps and keeps the house rules; see the "Storybook's skills"
+section of [`AGENTS.md`](AGENTS.md).
+
 ### Design-to-code with Figma
 
 Because the Nebari brand and components originate in design, we recommend
