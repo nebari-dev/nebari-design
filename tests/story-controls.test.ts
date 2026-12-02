@@ -3,15 +3,14 @@ import { describe, expect, it } from 'vitest';
 
 /**
  * Guards the Storybook controls convention documented in
- * `.claude/skills/nebari-component/SKILL.md` Step 3. Storybook's react-docgen
- * surfaces nothing beyond what a story declares — meta `argTypes` *is* the props
- * table — so without this test a missing `controls.include` or a typo in an
- * `include` list fails silently.
+ * `.claude/skills/nebari-component/SKILL.md` Step 3. Without this test a
+ * missing `controls.include` or a typo in an `include` list fails silently.
  *
  * Review-time concerns, not statically derivable: an omitted prop (`cva()` does
  * not expose its config at runtime, so there is no full prop surface to diff
- * against), whether a render *uses* the args it takes, and rule 8's remount
- * keying.
+ * against), inherited props that Storybook 11's server-side docgen adds to the
+ * props table (it runs in the Storybook server, not here), whether a render
+ * *uses* the args it takes, and rule 8's remount keying.
  */
 
 type StoryModule = {

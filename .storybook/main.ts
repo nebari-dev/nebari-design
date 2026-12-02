@@ -5,6 +5,20 @@ import tailwindcss from '@tailwindcss/vite';
 const config: StorybookConfig = {
   framework: '@storybook/react-vite',
   stories: ['../stories/**/*.mdx', '../stories/**/*.stories.@(ts|tsx)'],
+  // Sidebar order: the Introduction landing page first, then the Style
+  // Guide, then Components, then Hooks; anything else falls to the end
+  // alphabetically.
+  storySorts: [
+    {
+      order: [
+        'Introduction',
+        'Style Guide',
+        ['Colors', 'Typography', 'Icons'],
+        'Components',
+        'Hooks',
+      ],
+    },
+  ],
   addons: [
     '@storybook/addon-docs',
     '@storybook/addon-a11y',

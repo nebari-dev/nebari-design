@@ -214,6 +214,26 @@ function DrawerContextMisuseDemo(_props: UseDrawerContextDemoProps) {
   );
 }
 
+// Storybook's docgen documents this demo with `Drawer`'s props, which the
+// demo does not take. Hide them so the table lists only the hook's rows.
+const docgenOnlyArgTypes = {
+  open: { table: { disable: true } },
+  defaultOpen: { table: { disable: true } },
+  onOpenChange: { table: { disable: true } },
+  onOpenChangeComplete: { table: { disable: true } },
+  disablePointerDismissal: { table: { disable: true } },
+  actionsRef: { table: { disable: true } },
+  handle: { table: { disable: true } },
+  triggerId: { table: { disable: true } },
+  defaultTriggerId: { table: { disable: true } },
+  children: { table: { disable: true } },
+  snapPoints: { table: { disable: true } },
+  snapToSequentialPoints: { table: { disable: true } },
+  snapPoint: { table: { disable: true } },
+  defaultSnapPoint: { table: { disable: true } },
+  onSnapPointChange: { table: { disable: true } },
+};
+
 const meta = {
   title: 'Hooks/useDrawerContext',
   component: UseDrawerContextDemo,
@@ -294,6 +314,7 @@ const meta = {
         type: { summary: 'boolean' },
       },
     },
+    ...docgenOnlyArgTypes,
   },
 } satisfies Meta<typeof UseDrawerContextDemo>;
 

@@ -4,6 +4,10 @@ import { defineConfig } from 'vite';
 
 export default defineConfig({
   plugins: [tailwindcss()],
+  // `public/` is build output (`build:storybook` writes the Pages site there),
+  // not a source of static assets. Storybook 11 copies Vite's public dir into
+  // its build, which fails when that dir is also the output dir.
+  publicDir: false,
   resolve: {
     alias: {
       // Registry sources import siblings as `@/components/ui/<name>` — the

@@ -116,6 +116,46 @@ const meta = {
         'Controlled value. Pair it with `onValueChange`; left as a docs-only row here so the playground stays interactive.',
       control: false,
     },
+    className: { table: { disable: true } },
+    style: { table: { disable: true } },
+    render: {
+      description:
+        "Allows you to replace the component's HTML element with a different tag, or compose it with another component. Accepts a `ReactElement` or a function that returns the element to render.",
+      control: false,
+    },
+    format: {
+      description: 'Options to format the value.',
+      control: false,
+    },
+    locale: {
+      description:
+        "The locale used by `Intl.NumberFormat` when formatting the value. Defaults to the user's runtime locale.",
+      control: false,
+    },
+    name: {
+      description: 'Identifies the field when a form is submitted.',
+      control: false,
+    },
+    form: {
+      description:
+        'Identifies the form that owns the slider inputs. Useful when the slider is rendered outside the form.',
+      control: false,
+    },
+    largeStep: {
+      description:
+        'The granularity with which the slider can step through values when using Page Up/Page Down or Shift + Arrow Up/Arrow Down.',
+      control: false,
+    },
+    thumbCollisionBehavior: {
+      description:
+        "Controls how thumbs behave when they collide during pointer interactions. - `'push'` (default): Thumbs push each other without restoring their previous positions when dragged back. - `'swap'`: Thumbs swap places when dragged past each other. - `'none'`: Thumbs cannot move past each other; excess movement is ignored.",
+      control: false,
+    },
+    thumbAlignment: {
+      description:
+        'How the thumb(s) are aligned relative to `Slider.Control` when the value is at `min` or `max`:\n- `center`: The center of the thumb is aligned with the control edge\n- `edge`: The thumb is inset within the control such that its edge is aligned with the control edge\n- `edge-client-only`: Same as `edge` but renders after React hydration on the client, reducing bundle size in return',
+      control: false,
+    },
   },
   decorators: [
     // `defaultValue` is mount-only, so the key forces a remount when it changes.

@@ -35,20 +35,9 @@ const preview: Preview = {
     theme: 'light',
   },
   parameters: {
-    // Sidebar order: the Introduction landing page first, then the Style
-    // Guide, then Components, then Hooks; anything else falls to the end
-    // alphabetically.
-    options: {
-      storySort: {
-        order: [
-          'Introduction',
-          'Style Guide',
-          ['Colors', 'Typography', 'Icons'],
-          'Components',
-          'Hooks',
-        ],
-      },
-    },
+    // Autodocs already shows each story's source under "Show code", so hide
+    // Storybook 11's separate Code panel rather than show the snippet twice.
+    docs: { codePanel: false },
     // Run axe in the Vitest addon's browser tests and fail the run on any
     // violation (the interactive a11y panel still reports them in the UI).
     a11y: { test: 'error' },

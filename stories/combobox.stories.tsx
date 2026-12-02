@@ -171,6 +171,12 @@ function ComboboxPreview({
   );
 }
 
+// Props Storybook's docgen reads from `Combobox` that this story's args type
+// leaves out. Plumbing is hidden; the rest stays a docs-only row.
+const docgenOnlyArgTypes = {
+  style: { table: { disable: true } },
+};
+
 const meta = {
   title: 'Components/Combobox',
   component: ComboboxInput,
@@ -262,6 +268,7 @@ const meta = {
     className: { table: { disable: true } },
     fieldClassName: { table: { disable: true } },
     onValueChange: { table: { disable: true } },
+    ...docgenOnlyArgTypes,
   },
 } satisfies Meta<ComboboxStoryArgs>;
 

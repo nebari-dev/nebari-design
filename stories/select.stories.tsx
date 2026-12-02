@@ -209,6 +209,8 @@ const meta = {
         'Base UI render-prop composition. Swap the trigger element while preserving select behavior, styling, and slot attributes.',
       control: false,
     },
+    nativeButton: { table: { disable: true } },
+    style: { table: { disable: true } },
   },
 } satisfies Meta<SelectStoryArgs>;
 

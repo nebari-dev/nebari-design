@@ -20,6 +20,18 @@ type TabsStoryArgs = Pick<
   variant: TabsVariant;
 };
 
+// Props Storybook's docgen reads from `Tabs` that this story's args type
+// leaves out. Plumbing is hidden; the rest stays a docs-only row.
+const docgenOnlyArgTypes = {
+  className: { table: { disable: true } },
+  style: { table: { disable: true } },
+  render: {
+    description:
+      "Allows you to replace the component's HTML element with a different tag, or compose it with another component. Accepts a `ReactElement` or a function that returns the element to render.",
+    control: false,
+  },
+};
+
 const meta = {
   title: 'Components/Tabs',
   component: Tabs,
@@ -83,6 +95,7 @@ const meta = {
       action: 'value changed',
       control: false,
     },
+    ...docgenOnlyArgTypes,
   },
   decorators: [
     // `defaultValue` is mount-only, so the key forces a remount when it changes.

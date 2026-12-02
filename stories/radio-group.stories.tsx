@@ -112,6 +112,14 @@ const meta = {
         'Base UI render-prop composition. Swap the rendered option element while preserving radio behavior, styling, and slot attributes.',
       control: false,
     },
+    style: { table: { disable: true } },
+    inputRef: { table: { disable: true } },
+    nativeButton: { table: { disable: true } },
+    required: {
+      description:
+        'Whether the user must choose a value before submitting a form.',
+      control: false,
+    },
   },
 } satisfies Meta<RadioGroupStoryArgs>;
 

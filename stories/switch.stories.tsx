@@ -51,6 +51,34 @@ const meta = {
         'Base UI render-prop composition. Swap the rendered element while preserving switch behavior, styling, and slot attributes.',
       control: false,
     },
+    style: { table: { disable: true } },
+    id: { table: { disable: true } },
+    inputRef: { table: { disable: true } },
+    nativeButton: { table: { disable: true } },
+    name: {
+      description: 'Identifies the field when a form is submitted.',
+      control: false,
+    },
+    form: {
+      description:
+        'Identifies the form that owns the hidden input. Useful when the switch is rendered outside the form.',
+      control: false,
+    },
+    readOnly: {
+      description:
+        'Whether the user should be unable to activate or deactivate the switch.',
+      control: false,
+    },
+    value: {
+      description:
+        'The value submitted with the form when the switch is on. By default, switch submits the "on" value, matching native checkbox behavior.',
+      control: false,
+    },
+    uncheckedValue: {
+      description:
+        'The value submitted with the form when the switch is off. By default, unchecked switches do not submit any value, matching native checkbox behavior.',
+      control: false,
+    },
   },
   decorators: [
     // `defaultChecked` is mount-only, so the key forces a remount when it changes.

@@ -141,6 +141,17 @@ function EnvironmentTable({
   );
 }
 
+// Props Storybook's docgen reads from `Table` that this story's args type
+// leaves out. Plumbing is hidden; the rest stays a docs-only row.
+const docgenOnlyArgTypes = {
+  scrollContainerClassName: { table: { disable: true } },
+  scrollContainerProps: { table: { disable: true } },
+  scrollContainerLabel: {
+    description: 'Accessible name for the horizontal scroll container.',
+    control: false,
+  },
+};
+
 const meta = {
   title: 'Components/Table',
   parameters: {
@@ -176,6 +187,7 @@ const meta = {
         'Story-only toggle. Shows the table empty state instead of data rows.',
       table: { defaultValue: { summary: 'false' } },
     },
+    ...docgenOnlyArgTypes,
   },
 } satisfies Meta<TableStoryArgs>;
 

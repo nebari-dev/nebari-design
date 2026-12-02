@@ -105,6 +105,28 @@ function getAccordionSource({
 </Accordion>`;
 }
 
+// Props Storybook's docgen reads from `Accordion` that this story's args type
+// leaves out. Plumbing is hidden; the rest stays a docs-only row.
+const docgenOnlyArgTypes = {
+  render: {
+    description:
+      "Allows you to replace the component's HTML element with a different tag, or compose it with another component. Accepts a `ReactElement` or a function that returns the element to render.",
+    control: false,
+  },
+  style: { table: { disable: true } },
+  hiddenUntilFound: {
+    description:
+      'Allows the browser\'s built-in page search to find and expand the panel contents.\nOverrides the `keepMounted` prop and uses `hidden="until-found"` to hide the element without removing it from the DOM.',
+    control: false,
+  },
+  keepMounted: {
+    description:
+      'Whether to keep the element in the DOM while the panel is closed. This prop is ignored when `hiddenUntilFound` is used.',
+    control: false,
+  },
+  loopFocus: { table: { disable: true } },
+};
+
 /**
  * Defines custom story args because the readable `defaultValue` options map to
  * the string arrays accepted by Accordion.
@@ -159,6 +181,7 @@ const meta = {
     value: { table: { disable: true } },
     onValueChange: { table: { disable: true } },
     className: { table: { disable: true } },
+    ...docgenOnlyArgTypes,
   },
   decorators: [
     /**
