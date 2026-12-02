@@ -88,12 +88,14 @@ too. Each one reads its instructions from the installed Storybook, and
 `storybook upgrade` keeps them current. They cover general Storybook work; the
 `nebari-component` house rules win where the two differ.
 
-| Skill            | What it does                                                                          |
-| ---------------- | ------------------------------------------------------------------------------------- |
-| `component-docs` | Looks up a component's props and story examples with `storybook tools docs show`.     |
-| `write-stories`  | General rules for writing stories: CSF Factories, `play` functions, and mocks.        |
-| `test-stories`   | Runs story tests with a11y checks, for chosen files or every story a branch affects.  |
-| `ui-review`      | Builds a review page of the stories a change affects, on your local dev server.       |
+- **`component-docs`**: looks up a component's props and story examples with
+  `storybook tools docs show`.
+- **`write-stories`**: the general rules for writing stories, such as CSF
+  Factories, `play` functions, and mocks.
+- **`test-stories`**: runs story tests with a11y checks, for chosen files or
+  every story a branch affects.
+- **`ui-review`**: builds a review page of the stories a change affects, on
+  your local dev server.
 
 These skills are for contributors. Apps that install components with the
 `shadcn` CLI do not run this Storybook, so `nebari-ui` remains the skill for
