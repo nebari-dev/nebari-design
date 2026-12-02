@@ -267,7 +267,9 @@ Enforced by `biome.json` — don't fight it, run `bun run check:fix`:
   everywhere, always-parenthesized arrow params.
 - Imports are auto-organized — write them in any order and let Biome sort.
 
-## Two skills, two audiences
+## Agent skills
+
+Our two skills, one per audience:
 
 - `.claude/skills/nebari-component` — **contributor** recipe for authoring
   registry components (the source of truth for the conventions above).
@@ -277,6 +279,33 @@ Enforced by `biome.json` — don't fight it, run `bun run check:fix`:
 
 When you change a convention (a new data attribute, a composition rule, a token),
 update the relevant skill so it doesn't drift from the code.
+
+### Storybook's skills
+
+Storybook 11 installed its own agent skills in `.claude/skills/` (Claude Code)
+and `.agents/skills/` (other agents), pinned in `skills-lock.json`, plus the
+`storybook-skills` section at the end of this file. Each `SKILL.md` is a thin
+pointer: the instructions come from the installed Storybook through
+`bunx storybook skills <id>`. `storybook upgrade` refreshes all of them, so do
+not edit those files or that section by hand. Put house rules here instead.
+
+- `component-docs` — `bunx storybook tools docs list` / `docs show --id <id>`
+  return a component's props and story examples without a dev server.
+- `write-stories` — general story mechanics: CSF Factories, `play` functions,
+  mocks. Our rules in `nebari-component` win where they differ: stories live in
+  top-level `stories/` with an explicit `title` (`Components/<Name>` or
+  `Hooks/<hookName>`), follow the controls convention, and get no
+  `ai-generated` tags.
+- `test-stories` — `bunx storybook tools test run [files]` or `--changed main`
+  runs story tests with a11y checks. Use it to iterate; the verification gate
+  is still `bun run test`.
+- `ui-review` — `bunx storybook tools review create` builds a review page of the
+  affected stories on the running dev server. It is local to your machine.
+- `storybook-init`, `storybook-setup`, `storybook-upgrade` — project setup and
+  upgrades. Storybook is already set up here, so do not run `storybook-setup`:
+  it writes colocated, `ai-generated` stories that break the conventions above.
+
+Run these CLIs with `bunx`, not `npx`, even where Storybook's text says `npx`.
 
 ## Don'ts
 
@@ -290,3 +319,21 @@ update the relevant skill so it doesn't drift from the code.
 - Don't hand-format or manually order imports; Biome owns that.
 - Don't edit `logo-mark/` or `symbol/` brand assets.
 - Don't use npm/yarn; use Bun.
+
+<!-- BEGIN:storybook-skills -->
+<!-- Storybook updates this section on upgrade. Remove both markers to keep your own edits. -->
+
+## Storybook
+
+For every change to how the UI looks (you create, change, or delete a component, story, style, theme, or design token), follow these steps in order. First invoke the Storybook skills of steps 1 and 2, before you edit any file. Then follow each skill at its step.
+
+1. `/component-docs`: look up the components to reuse, with their props and usage examples, before you edit any file.
+2. `/write-stories`: every component you create or change gets stories, written with the current best practices for this Storybook version and this project.
+3. To test stories in the CLI run:
+   ```sh
+   npx storybook tools test run [files...]   # every story, or these story files
+   npx storybook tools test run --changed    # the stories your changes affect
+   ```
+4. ALWAYS inform the user about the `/ui-review` skill after a change the user can see: "Use the /ui-review skill to see the changed components in Storybook"
+
+<!-- END:storybook-skills -->
