@@ -1,7 +1,7 @@
-import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
 import { Field, FieldLabel } from '@/components/ui/field';
 import { Slider } from '@/components/ui/slider';
+import preview from '../.storybook/preview';
 
 function ControlledSlider({
   disabled,
@@ -38,7 +38,7 @@ function ControlledSlider({
   );
 }
 
-const meta = {
+const meta = preview.meta({
   title: 'Components/Slider',
   component: Slider,
   parameters: {
@@ -161,23 +161,19 @@ const meta = {
     // `defaultValue` is mount-only, so the key forces a remount when it changes.
     (Story, { args }) => <Story key={String(args.defaultValue)} />,
   ],
-} satisfies Meta<typeof Slider>;
-
-export default meta;
-
-type Story = StoryObj<typeof meta>;
+});
 
 /** The default slider selects a single value from a bounded range. */
-export const Default: Story = {
+export const Default = meta.story({
   render: (args) => (
     <div className={args.orientation === 'vertical' ? 'h-52' : 'w-80'}>
       <Slider {...args} getThumbAriaLabel={() => 'Resource limit'} />
     </div>
   ),
-};
+});
 
 /** Use an array with two values for a range slider. */
-export const Range: Story = {
+export const Range = meta.story({
   parameters: {
     controls: {
       include: [],
@@ -199,10 +195,10 @@ export const Range: Story = {
       />
     </div>
   ),
-};
+});
 
 /** Use an array with more values for multiple thumbs. */
-export const MultipleThumbs: Story = {
+export const MultipleThumbs = meta.story({
   parameters: {
     controls: {
       include: [],
@@ -222,10 +218,10 @@ export const MultipleThumbs: Story = {
       />
     </div>
   ),
-};
+});
 
 /** Use `orientation="vertical"` for a vertical slider. */
-export const Vertical: Story = {
+export const Vertical = meta.story({
   args: { defaultValue: 60, orientation: 'vertical' },
   parameters: {
     controls: {
@@ -240,18 +236,18 @@ export const Vertical: Story = {
       </div>
     </Field>
   ),
-};
+});
 
 /** Control the slider value when another part of the UI depends on it. */
-export const Controlled: Story = {
+export const Controlled = meta.story({
   parameters: { controls: { include: [] } },
   render: ({ disabled, showValueTooltip }) => (
     <ControlledSlider disabled={disabled} showValueTooltip={showValueTooltip} />
   ),
-};
+});
 
 /** Disabled sliders communicate the value without accepting interaction. */
-export const Disabled: Story = {
+export const Disabled = meta.story({
   args: { defaultValue: 50, disabled: true },
   parameters: {
     controls: { include: [] },
@@ -261,4 +257,4 @@ export const Disabled: Story = {
       <Slider {...args} getThumbAriaLabel={() => 'Storage quota'} />
     </div>
   ),
-};
+});

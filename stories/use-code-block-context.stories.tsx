@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react-vite';
+import type { ArgTypes } from '@storybook/react-vite';
 import { useState } from 'react';
 import { expect, userEvent, within } from 'storybook/test';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
@@ -10,6 +10,7 @@ import {
   CodeBlockHeader,
   useCodeBlockContext,
 } from '@/components/ui/code-block';
+import preview from '../.storybook/preview';
 
 const SNIPPETS = {
   install: 'pnpm dlx shadcn@latest add @nebari/code-block',
@@ -198,9 +199,9 @@ function CodeBlockContextMisuseDemo(_props: UseCodeBlockContextDemoProps) {
 const docgenOnlyArgTypes = {
   showCopyButton: { table: { disable: true } },
   dark: { table: { disable: true } },
-};
+} satisfies ArgTypes;
 
-const meta = {
+const meta = preview.meta({
   title: 'Hooks/useCodeBlockContext',
   component: UseCodeBlockContextDemo,
   parameters: {
@@ -264,13 +265,9 @@ const meta = {
     },
     ...docgenOnlyArgTypes,
   },
-} satisfies Meta<typeof UseCodeBlockContextDemo>;
+});
 
-export default meta;
-
-type Story = StoryObj<typeof meta>;
-
-export const Default: Story = {
+export const Default = meta.story({
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
 
@@ -301,9 +298,9 @@ export const Default: Story = {
       canvas.getByTestId('context-has-floating-copy-button'),
     ).toHaveTextContent('false');
   },
-};
+});
 
-export const OutsideRoot: Story = {
+export const OutsideRoot = meta.story({
   name: 'Outside root',
   parameters: {
     docs: {
@@ -333,4 +330,4 @@ export const OutsideRoot: Story = {
     );
     await expect(canvas.queryByTestId('context-error')).not.toBeInTheDocument();
   },
-};
+});

@@ -1,4 +1,3 @@
-import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useEffect, useState } from 'react';
 import { expect, userEvent, waitFor, within } from 'storybook/test';
 import { Button } from '@/components/ui/button';
@@ -8,6 +7,7 @@ import {
   type ToastType,
   toast,
 } from '@/components/ui/toast';
+import preview from '../.storybook/preview';
 
 /**
  * `auto` leaves `priority` unset on the manager item so `Toaster` derives it
@@ -34,7 +34,7 @@ type ToastStoryArgs = ToasterProps & {
   type: ToastType;
 };
 
-const meta = {
+const meta = preview.type<{ args: ToastStoryArgs }>().meta({
   title: 'Components/Toast',
   component: Toaster,
   parameters: {
@@ -148,11 +148,7 @@ const meta = {
     portalProps: { table: { disable: true } },
     viewportProps: { table: { disable: true } },
   },
-} satisfies Meta<ToastStoryArgs>;
-
-export default meta;
-
-type Story = StoryObj<ToastStoryArgs>;
+});
 
 /**
  * Elects exactly one host for the page's single `Toaster`.
@@ -225,9 +221,9 @@ function ToastPlayground(args: ToastStoryArgs) {
 }
 
 /** Interactive playground for every Figma toast property. */
-export const Default: Story = {
+export const Default = meta.story({
   render: (args) => <ToastPlayground {...args} />,
-};
+});
 
 const TYPE_OPTIONS: readonly ToastType[] = [
   'default',
@@ -262,7 +258,7 @@ function ToastTypesDemo() {
 }
 
 /** All six Figma status treatments. */
-export const Types: Story = {
+export const Types = meta.story({
   parameters: {
     controls: { include: [] },
     docs: {
@@ -273,7 +269,7 @@ export const Types: Story = {
     },
   },
   render: (_args) => <ToastTypesDemo />,
-};
+});
 
 function ActionDemo() {
   function showToast() {
@@ -299,7 +295,7 @@ function ActionDemo() {
 }
 
 /** Figma's success example, with an action the toast waits for. */
-export const Action: Story = {
+export const Action = meta.story({
   parameters: {
     controls: { include: [] },
     docs: {
@@ -310,7 +306,7 @@ export const Action: Story = {
     },
   },
   render: (_args) => <ActionDemo />,
-};
+});
 
 function PromiseDemo() {
   function createEnvironment() {
@@ -343,7 +339,7 @@ function PromiseDemo() {
 }
 
 /** Loading-to-success updates through Base UI's promise manager. */
-export const PromiseStates: Story = {
+export const PromiseStates = meta.story({
   name: 'Promise',
   parameters: {
     controls: { include: [] },
@@ -355,7 +351,7 @@ export const PromiseStates: Story = {
     },
   },
   render: (_args) => <PromiseDemo />,
-};
+});
 
 function FigmaExamplesDemo() {
   return (
@@ -389,7 +385,7 @@ function FigmaExamplesDemo() {
 }
 
 /** Title-only and non-dismissible loading examples from Figma. */
-export const FigmaExamples: Story = {
+export const FigmaExamples = meta.story({
   name: 'Figma examples',
   parameters: {
     controls: { include: [] },
@@ -401,7 +397,7 @@ export const FigmaExamples: Story = {
     },
   },
   render: (_args) => <FigmaExamplesDemo />,
-};
+});
 
 function PlacementDemo() {
   function addStack() {
@@ -427,7 +423,7 @@ function PlacementDemo() {
 }
 
 /** Bottom-right placement and newest-first stack behavior. */
-export const Placement: Story = {
+export const Placement = meta.story({
   parameters: {
     controls: { include: [] },
     docs: {
@@ -438,7 +434,7 @@ export const Placement: Story = {
     },
   },
   render: (_args) => <PlacementDemo />,
-};
+});
 
 /**
  * Exercises the live keyboard path in a real browser, and is the story that
@@ -447,7 +443,7 @@ export const Placement: Story = {
  * with the stack still open — the addon runs after `play`, so a story that
  * dismissed everything would hand axe an empty viewport again.
  */
-export const Interactive: Story = {
+export const Interactive = meta.story({
   parameters: {
     controls: { include: [] },
     docs: {
@@ -518,4 +514,4 @@ export const Interactive: Story = {
       expect(page.getByText('Storage almost full')).toBeInTheDocument();
     });
   },
-};
+});

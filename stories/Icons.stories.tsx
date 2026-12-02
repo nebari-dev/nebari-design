@@ -1,4 +1,3 @@
-import type { Meta, StoryObj } from '@storybook/react-vite';
 import {
   Bell,
   CircleCheck,
@@ -9,6 +8,7 @@ import {
   TriangleAlert,
 } from 'lucide-react';
 import { useMemo, useState } from 'react';
+import preview from '../.storybook/preview';
 
 /**
  * The complete [lucide-react](https://lucide.dev) catalog, read from the
@@ -17,7 +17,7 @@ import { useMemo, useState } from 'react';
  */
 const ICONS = Object.entries(icons) as [name: string, Icon: LucideIcon][];
 
-const meta = {
+const meta = preview.meta({
   title: 'Style Guide/Icons',
   // Opt out of the globally-enabled autodocs page; these are visual reference
   // stories, browsed directly rather than through a generated Docs entry.
@@ -36,11 +36,7 @@ const meta = {
       },
     },
   },
-} satisfies Meta;
-
-export default meta;
-
-type Story = StoryObj<typeof meta>;
+});
 
 function Gallery() {
   const [query, setQuery] = useState('');
@@ -81,7 +77,7 @@ function Gallery() {
   );
 }
 
-export const AllIcons: Story = {
+export const AllIcons = meta.story({
   name: 'Gallery',
   // The complete catalog remains available as a visual reference in Storybook,
   // but is too expensive to render and axe-scan on shared CI runners.
@@ -95,9 +91,9 @@ export const AllIcons: Story = {
     },
   },
   render: () => <Gallery />,
-};
+});
 
-export const Sizing: Story = {
+export const Sizing = meta.story({
   name: 'Sizing & color',
   parameters: {
     docs: {
@@ -132,4 +128,4 @@ export const Sizing: Story = {
       </div>
     </div>
   ),
-};
+});

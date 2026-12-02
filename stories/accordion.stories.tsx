@@ -1,4 +1,4 @@
-import type { Meta, StoryContext, StoryObj } from '@storybook/react-vite';
+import type { ArgTypes, StoryContext } from '@storybook/react-vite';
 import type { ComponentProps } from 'react';
 import { useArgs, useEffect } from 'storybook/preview-api';
 import { expect, within } from 'storybook/test';
@@ -9,6 +9,7 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from '@/components/ui/accordion';
+import preview from '../.storybook/preview';
 
 /** Maps readable control labels to the item values expanded on first render. */
 const OPEN_ITEMS_BY_KEY = {
@@ -125,13 +126,13 @@ const docgenOnlyArgTypes = {
     control: false,
   },
   loopFocus: { table: { disable: true } },
-};
+} satisfies ArgTypes;
 
 /**
  * Defines custom story args because the readable `defaultValue` options map to
  * the string arrays accepted by Accordion.
  */
-const meta = {
+const meta = preview.type<{ args: AccordionStoryArgs }>().meta({
   title: 'Components/Accordion',
   parameters: {
     layout: 'centered',
@@ -203,11 +204,7 @@ const meta = {
       );
     },
   ],
-} satisfies Meta<AccordionStoryArgs>;
-
-export default meta;
-
-type Story = StoryObj<AccordionStoryArgs>;
+});
 
 /** Renders the shared interactive accordion used by the default story. */
 function ExampleAccordion({
@@ -240,7 +237,7 @@ function ExampleAccordion({
   );
 }
 
-export const Default: Story = {
+export const Default = meta.story({
   parameters: {
     docs: {
       description: {
@@ -263,9 +260,9 @@ export const Default: Story = {
 
     await expect(getComputedStyle(trigger).cursor).toBe('pointer');
   },
-};
+});
 
-export const Disabled: Story = {
+export const Disabled = meta.story({
   parameters: {
     controls: { include: [] },
     docs: {
@@ -297,9 +294,9 @@ export const Disabled: Story = {
     await expect(trigger).toBeDisabled();
     await expect(getComputedStyle(trigger).cursor).toBe('not-allowed');
   },
-};
+});
 
-export const Card: Story = {
+export const Card = meta.story({
   parameters: {
     controls: { include: [] },
     docs: {
@@ -322,4 +319,4 @@ export const Card: Story = {
       </Accordion>
     </div>
   ),
-};
+});

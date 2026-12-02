@@ -1,4 +1,3 @@
-import type { Meta, StoryObj } from '@storybook/react-vite';
 import {
   Field,
   FieldDescription,
@@ -6,8 +5,9 @@ import {
   FieldLabel,
 } from '@/components/ui/field';
 import { Input } from '@/components/ui/input';
+import preview from '../.storybook/preview';
 
-const meta = {
+const meta = preview.meta({
   title: 'Components/Input',
   component: Input,
   parameters: { layout: 'centered' },
@@ -80,30 +80,26 @@ const meta = {
       </div>
     ),
   ],
-} satisfies Meta<typeof Input>;
+});
 
-export default meta;
+export const Default = meta.story();
 
-type Story = StoryObj<typeof meta>;
-
-export const Default: Story = {};
-
-export const Filled: Story = {
+export const Filled = meta.story({
   args: { defaultValue: 'you@nebari.dev' },
   parameters: { controls: { include: [] } },
-};
+});
 
-export const Disabled: Story = {
+export const Disabled = meta.story({
   args: { disabled: true },
   parameters: { controls: { include: [] } },
-};
+});
 
 /**
  * The error state pairs the 2px `destructive` outline with a trailing
  * `triangle-alert` icon and a `FieldError` message, so it's conveyed by more
  * than color alone (WCAG 1.4.1).
  */
-export const WithError: Story = {
+export const WithError = meta.story({
   args: { 'aria-invalid': true, defaultValue: 'invalid@email' },
   parameters: { controls: { include: [] } },
   render: (args) => (
@@ -113,10 +109,10 @@ export const WithError: Story = {
       <FieldError match>Enter a valid email address.</FieldError>
     </Field>
   ),
-};
+});
 
 /** Composed in a `Field` — label, description, and control auto-associate. */
-export const WithField: Story = {
+export const WithField = meta.story({
   args: { placeholder: 'you@nebari.dev' },
   parameters: {
     controls: { include: [] },
@@ -128,4 +124,4 @@ export const WithField: Story = {
       <FieldDescription>We'll never share your email.</FieldDescription>
     </Field>
   ),
-};
+});

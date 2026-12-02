@@ -1,7 +1,7 @@
-import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Spinner } from '@/components/ui/spinner';
+import preview from '../.storybook/preview';
 
-const meta = {
+const meta = preview.meta({
   title: 'Components/Spinner',
   component: Spinner,
   parameters: {
@@ -33,13 +33,9 @@ const meta = {
     },
     absoluteStrokeWidth: { table: { disable: true } },
   },
-} satisfies Meta<typeof Spinner>;
+});
 
-export default meta;
-
-type Story = StoryObj<typeof meta>;
-
-export const Default: Story = {
+export const Default = meta.story({
   parameters: {
     docs: {
       description: {
@@ -48,9 +44,9 @@ export const Default: Story = {
       },
     },
   },
-};
+});
 
-export const Sizes: Story = {
+export const Sizes = meta.story({
   parameters: {
     controls: { include: [] },
     docs: {
@@ -69,9 +65,9 @@ export const Sizes: Story = {
       <Spinner size="xl" />
     </div>
   ),
-};
+});
 
-export const CustomColor: Story = {
+export const CustomColor = meta.story({
   name: 'Custom color',
   args: { size: 'lg' },
   parameters: {
@@ -90,9 +86,9 @@ export const CustomColor: Story = {
       <Spinner {...args} className="text-muted-foreground" />
     </div>
   ),
-};
+});
 
-export const WithText: Story = {
+export const WithText = meta.story({
   name: 'With visible text',
   args: { size: 'sm' },
   parameters: {
@@ -110,9 +106,9 @@ export const WithText: Story = {
       Fetching data…
     </span>
   ),
-};
+});
 
-export const CustomLabel: Story = {
+export const CustomLabel = meta.story({
   name: 'Custom accessible label',
   parameters: {
     controls: { include: [] },
@@ -124,4 +120,4 @@ export const CustomLabel: Story = {
     },
   },
   args: { size: 'lg', label: 'Fetching data…' },
-};
+});

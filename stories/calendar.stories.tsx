@@ -1,13 +1,13 @@
-import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, within } from 'storybook/test';
 import { Calendar, Day } from '@/components/ui/calendar';
 import { addDays, formatDate, startOfMonth } from '@/lib/date';
+import preview from '../.storybook/preview';
 
 const storyToday = new Date();
 const storyMonth = startOfMonth(storyToday);
 const storyRangeEnd = addDays(storyToday, 9);
 
-const meta = {
+const meta = preview.meta({
   title: 'Components/Calendar',
   component: Calendar,
   parameters: {
@@ -96,13 +96,9 @@ const meta = {
       table: { defaultValue: { summary: 'default' } },
     },
   },
-} satisfies Meta<typeof Calendar>;
+});
 
-export default meta;
-
-type Story = StoryObj<typeof meta>;
-
-export const Default: Story = {
+export const Default = meta.story({
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     const grid = canvas.getByRole('grid', {
@@ -119,9 +115,9 @@ export const Default: Story = {
 
     await expect(selectedDay).toBeVisible();
   },
-};
+});
 
-export const Range: Story = {
+export const Range = meta.story({
   parameters: {
     controls: { include: [] },
     docs: {
@@ -136,9 +132,9 @@ export const Range: Story = {
     defaultSelected: undefined,
     mode: 'range',
   },
-};
+});
 
-export const DisabledDays: Story = {
+export const DisabledDays = meta.story({
   parameters: {
     controls: { include: [] },
     docs: {
@@ -150,7 +146,7 @@ export const DisabledDays: Story = {
   args: {
     disabledDate: (date) => date.getDay() === 0 || date.getDay() === 6,
   },
-};
+});
 
 const dayStates = [
   'default',
@@ -164,7 +160,7 @@ const dayStates = [
   'range-end',
 ] as const;
 
-export const DayStates: Story = {
+export const DayStates = meta.story({
   parameters: {
     controls: { include: [] },
     docs: {
@@ -183,4 +179,4 @@ export const DayStates: Story = {
       ))}
     </div>
   ),
-};
+});

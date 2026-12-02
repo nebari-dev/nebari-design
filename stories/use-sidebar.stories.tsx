@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react-vite';
+import type { ArgTypes } from '@storybook/react-vite';
 import { Home, Settings } from 'lucide-react';
 import { expect, userEvent, within } from 'storybook/test';
 import { Button } from '@/components/ui/button';
@@ -15,6 +15,7 @@ import {
   type SidebarState,
   useSidebar,
 } from '@/components/ui/sidebar';
+import preview from '../.storybook/preview';
 
 interface UseSidebarDemoProps {
   /** Documentation-only row for the `useSidebar` return value. */
@@ -109,9 +110,9 @@ function UseSidebarDemo(_props: UseSidebarDemoProps) {
 // demo does not take. Hide them so the table lists only the hook's rows.
 const docgenOnlyArgTypes = {
   variant: { table: { disable: true } },
-};
+} satisfies ArgTypes;
 
-const meta = {
+const meta = preview.meta({
   title: 'Hooks/useSidebar',
   component: UseSidebarDemo,
   parameters: {
@@ -172,13 +173,9 @@ const meta = {
     },
     ...docgenOnlyArgTypes,
   },
-} satisfies Meta<typeof UseSidebarDemo>;
+});
 
-export default meta;
-
-type Story = StoryObj<typeof meta>;
-
-export const Default: Story = {
+export const Default = meta.story({
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     const sidebar = canvas.getByRole('navigation', {
@@ -202,4 +199,4 @@ export const Default: Story = {
       'false',
     );
   },
-};
+});

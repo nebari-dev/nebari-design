@@ -1,8 +1,8 @@
-import type { Meta, StoryObj } from '@storybook/react-vite';
 import { ArrowRight, Plus, Trash2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import preview from '../.storybook/preview';
 
-const meta = {
+const meta = preview.meta({
   title: 'Components/Button',
   component: Button,
   parameters: {
@@ -82,13 +82,9 @@ const meta = {
     },
     className: { table: { disable: true } },
   },
-} satisfies Meta<typeof Button>;
+});
 
-export default meta;
-
-type Story = StoryObj<typeof meta>;
-
-export const Default: Story = {
+export const Default = meta.story({
   parameters: {
     docs: {
       description: {
@@ -96,9 +92,9 @@ export const Default: Story = {
       },
     },
   },
-};
+});
 
-export const Variants: Story = {
+export const Variants = meta.story({
   parameters: {
     controls: { include: [] },
     docs: {
@@ -130,9 +126,9 @@ export const Variants: Story = {
       </Button>
     </div>
   ),
-};
+});
 
-export const Sizes: Story = {
+export const Sizes = meta.story({
   parameters: {
     controls: { include: [] },
     docs: {
@@ -158,9 +154,9 @@ export const Sizes: Story = {
       </Button>
     </div>
   ),
-};
+});
 
-export const IconSizes: Story = {
+export const IconSizes = meta.story({
   name: 'Icon sizes',
   parameters: {
     // `loadingText` is ignored at icon-only sizes, so it is left out here.
@@ -188,9 +184,9 @@ export const IconSizes: Story = {
       </Button>
     </div>
   ),
-};
+});
 
-export const WithIcon: Story = {
+export const WithIcon = meta.story({
   name: 'With icon',
   parameters: {
     controls: { include: [] },
@@ -217,9 +213,9 @@ export const WithIcon: Story = {
       </Button>
     </div>
   ),
-};
+});
 
-export const Loading: Story = {
+export const Loading = meta.story({
   args: { loading: true },
   parameters: {
     // The last button fixes `size` to show the icon-only collapse.
@@ -249,9 +245,9 @@ export const Loading: Story = {
       </Button>
     </div>
   ),
-};
+});
 
-export const Disabled: Story = {
+export const Disabled = meta.story({
   parameters: {
     controls: { include: [] },
     docs: {
@@ -262,9 +258,9 @@ export const Disabled: Story = {
     },
   },
   args: { disabled: true },
-};
+});
 
-export const AsLink: Story = {
+export const AsLink = meta.story({
   name: 'Render as link',
   parameters: {
     controls: { include: [] },
@@ -280,4 +276,4 @@ export const AsLink: Story = {
       Go to nebari.dev
     </Button>
   ),
-};
+});

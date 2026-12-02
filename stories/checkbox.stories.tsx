@@ -1,4 +1,3 @@
-import type { Meta, StoryObj } from '@storybook/react-vite';
 import type { ComponentProps } from 'react';
 import { useState } from 'react';
 import { Checkbox, CheckboxGroup } from '@/components/ui/checkbox';
@@ -8,6 +7,7 @@ import {
   FieldError,
   FieldLabel,
 } from '@/components/ui/field';
+import preview from '../.storybook/preview';
 
 type CheckboxVariant = NonNullable<ComponentProps<typeof Checkbox>['variant']>;
 
@@ -64,7 +64,7 @@ function InvalidCheckboxExample({ variant }: { variant: CheckboxVariant }) {
   );
 }
 
-const meta = {
+const meta = preview.meta({
   title: 'Components/Checkbox',
   component: Checkbox,
   parameters: {
@@ -177,29 +177,25 @@ const meta = {
     // `defaultChecked` is mount-only, so the key forces a remount when it changes.
     (Story, { args }) => <Story key={String(args.defaultChecked)} />,
   ],
-} satisfies Meta<typeof Checkbox>;
-
-export default meta;
-
-type Story = StoryObj<typeof meta>;
+});
 
 /**
  * The default checkbox layout. Use it when the label and optional description
  * are enough context for a single boolean choice.
  */
-export const Default: Story = {
+export const Default = meta.story({
   render: (args) => (
     <div className="w-72">
       <Checkbox {...args} />
     </div>
   ),
-};
+});
 
 /**
  * Pass `description` to add supplementary text beneath the checkbox label. It
  * is wired to the checkbox as its accessible description.
  */
-export const WithDescription: Story = {
+export const WithDescription = meta.story({
   name: 'With description',
   args: { description: 'Run updates when a newer image is available.' },
   parameters: {
@@ -210,13 +206,13 @@ export const WithDescription: Story = {
       <Checkbox {...args} />
     </div>
   ),
-};
+});
 
 /**
  * Use `CheckboxGroup` with `orientation="horizontal"` to arrange related
  * checkbox fields in a wrapping row.
  */
-export const Horizontal: Story = {
+export const Horizontal = meta.story({
   parameters: { controls: { include: [] } },
   render: ({ disabled, variant }) => (
     <CheckboxGroup aria-label="Workspace features" orientation="horizontal">
@@ -236,13 +232,13 @@ export const Horizontal: Story = {
       </Checkbox>
     </CheckboxGroup>
   ),
-};
+});
 
 /**
  * The `box` variant turns the checkbox into a bordered, fully clickable card.
  * Reach for it when the choice needs more visual weight or descriptive copy.
  */
-export const Box: Story = {
+export const Box = meta.story({
   args: {
     description: 'Allow collaborators to duplicate this environment.',
     variant: 'box',
@@ -255,13 +251,13 @@ export const Box: Story = {
       <Checkbox {...args}>Allow environment cloning</Checkbox>
     </div>
   ),
-};
+});
 
 /**
  * Disabled checkboxes can still communicate their current value, but they do
  * not accept interaction.
  */
-export const Disabled: Story = {
+export const Disabled = meta.story({
   args: { disabled: true },
   parameters: { controls: { include: [] } },
   render: ({ disabled }) => (
@@ -272,13 +268,13 @@ export const Disabled: Story = {
       </Checkbox>
     </div>
   ),
-};
+});
 
 /**
  * Compose with `Field` when the checkbox needs a standalone field label or
  * description separate from the checkbox's own inline label.
  */
-export const WithField: Story = {
+export const WithField = meta.story({
   parameters: { controls: { include: [] } },
   render: ({ disabled, variant }) => (
     <Field className="w-80">
@@ -296,25 +292,25 @@ export const WithField: Story = {
       </Checkbox>
     </Field>
   ),
-};
+});
 
 /**
  * Error state belongs to the required checkbox field: the checkbox is invalid
  * while it is unchecked, and the visible error message provides the non-color
  * cue. The error clears as soon as the user checks the box.
  */
-export const Invalid: Story = {
+export const Invalid = meta.story({
   parameters: { controls: { include: [] } },
   render: ({ variant }) => (
     <InvalidCheckboxExample variant={variant ?? 'default'} />
   ),
-};
+});
 
 /**
  * Indeterminate represents a mixed child-selection state. Clicking the checkbox
  * resolves it to a normal checked or unchecked state.
  */
-export const Indeterminate: Story = {
+export const Indeterminate = meta.story({
   parameters: { controls: { include: [] } },
   render: (_args) => (
     <div className="grid w-[38rem] grid-cols-2 items-start gap-6">
@@ -328,4 +324,4 @@ export const Indeterminate: Story = {
       ))}
     </div>
   ),
-};
+});

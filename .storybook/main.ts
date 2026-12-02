@@ -1,8 +1,8 @@
 import { resolve } from 'node:path';
-import type { StorybookConfig } from '@storybook/react-vite';
+import { defineMain } from '@storybook/react-vite/node';
 import tailwindcss from '@tailwindcss/vite';
 
-const config: StorybookConfig = {
+export default defineMain({
   framework: '@storybook/react-vite',
   stories: ['../stories/**/*.mdx', '../stories/**/*.stories.@(ts|tsx)'],
   // Sidebar order: the Introduction landing page first, then the Style
@@ -58,6 +58,4 @@ const config: StorybookConfig = {
     };
     return viteConfig;
   },
-};
-
-export default config;
+});

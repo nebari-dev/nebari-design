@@ -305,7 +305,33 @@ A component that references motion tokens (`--duration-*`, `--ease-*`,
 
 ## Step 3 — the story
 
-Create `stories/<name>.stories.tsx` (CSF3, one story per meaningful variant).
+Create `stories/<name>.stories.tsx` (CSF 4, one story per meaningful variant).
+
+### CSF 4 format (required)
+
+Stories use Storybook's CSF factories. `.storybook/preview.ts` exports
+`definePreview({...})`; a story file imports it, builds meta with
+`preview.meta({...})`, and exports each story as `meta.story({...})`. Meta and
+stories are type-checked against the component's props and the preview's addons
+(`a11y`, `docs` parameters included), so there is no `satisfies Meta`,
+`StoryObj`, or `type Story`. There is no `export default meta` either: Storybook
+finds the meta through the stories. `tests/story-controls.test.ts` fails on
+any export that is not a `meta.story()` story.
+
+- **Story-args types** (rule 7) go through
+  `preview.type<{ args: NameStoryArgs }>().meta({...})`. CSF 4 rejects meta
+  `args` keys that are not props of `component`, so a story-only toggle must be
+  declared this way.
+- **A single story with its own toggles** narrows just that story:
+  `meta.type<{ args: CompleteNavbarArgs }>().story({...})`. See
+  `CompleteNavbar` in `stories/navigation-menu.stories.tsx`.
+- **A standalone `argTypes` object** spread into meta, such as
+  `docgenOnlyArgTypes` (rule 3), ends in `satisfies ArgTypes` (imported as a
+  type from `@storybook/react-vite`). Without it `control: false` widens to
+  `boolean` and fails the type check.
+- **Tests that call into a story** read its annotations from `.input`
+  (`Default.input.render`, `Default.input.parameters`) and the meta's from
+  `.meta.input` (`Default.meta.input.args`). See `tests/accordion.test.tsx`.
 
 ### Controls convention (required)
 
@@ -345,7 +371,8 @@ applied by every story under `Components/*`
    `control: false` to keep it as a docs-only row with docgen's description.
    When meta's args type is narrower than `component`'s props (a local
    story-args type, or a hook demo), TypeScript rejects those keys, so put
-   them in a `docgenOnlyArgTypes` object spread into meta `argTypes`. Docgen
+   them in a `docgenOnlyArgTypes` object (ending in `satisfies ArgTypes`)
+   spread into meta `argTypes`. Docgen
    rows are invisible to `tests/story-controls.test.ts`; check the docs page
    and `Default`'s Controls in the running Storybook.
 
@@ -400,7 +427,8 @@ applied by every story under `Components/*`
 7. **Composite components use the story-args pattern.** When the knobs span
    subcomponents (tabs' `variant` lives on `TabsList`, dialog's `defaultOpen` on
    the root), declare a local `<Name>StoryArgs` type with those props plus any
-   story-only toggles, use `satisfies Meta<NameStoryArgs>`, and label each
+   story-only toggles, build meta with
+   `preview.type<{ args: NameStoryArgs }>().meta({...})`, and label each
    synthetic knob "Story-only toggle" in its description. See
    `stories/card.stories.tsx`, `stories/tabs.stories.tsx`.
 8. **No no-op knobs — mind mount-only and controlled props.** Storybook
@@ -422,10 +450,10 @@ applied by every story under `Components/*`
    are real consumer APIs and belong in the props table.
 
 ```tsx
-import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Button } from '@/components/ui/button';
+import preview from '../.storybook/preview';
 
-const meta = {
+const meta = preview.meta({
   title: 'Components/Button',
   component: Button,
   parameters: {
@@ -464,20 +492,16 @@ const meta = {
     },
     className: { table: { disable: true } },
   },
-} satisfies Meta<typeof Button>;
+});
 
-export default meta;
+export const Default = meta.story({});
 
-type Story = StoryObj<typeof meta>;
-
-export const Default: Story = {};
-
-export const Loading: Story = {
+export const Loading = meta.story({
   args: { loading: true },
   parameters: { controls: { include: [] } },
-};
+});
 
-export const Variants: Story = {
+export const Variants = meta.story({
   parameters: { controls: { include: [] } },
   render: (args) => (
     <div className="flex flex-wrap items-center gap-3">
@@ -486,7 +510,7 @@ export const Variants: Story = {
       <Button {...args} variant="ghost">Ghost</Button>
     </div>
   ),
-};
+});
 ```
 
 For the one exception — a story that owns its knobs and so keeps a populated

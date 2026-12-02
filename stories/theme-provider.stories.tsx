@@ -1,10 +1,10 @@
-import type { Meta, StoryObj } from '@storybook/react-vite';
 import { type ReactNode, useEffect, useState } from 'react';
 import { expect, userEvent, within } from 'storybook/test';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Button } from '@/components/ui/button';
 import { ThemeProvider, useTheme } from '@/hooks/theme-provider';
 import { THEME_MODES, type ThemeMode } from '@/hooks/use-theme-preference';
+import preview from '../.storybook/preview';
 import {
   THEME_MODE_LABELS,
   useReturnThemeToToolbar,
@@ -137,7 +137,7 @@ function ThemeProviderMisuseDemo({
   );
 }
 
-const meta = {
+const meta = preview.meta({
   title: 'Hooks/useTheme',
   component: ThemeProviderDemo,
   parameters: {
@@ -209,13 +209,9 @@ const meta = {
     },
     toolbarMode: { table: { disable: true }, control: false },
   },
-} satisfies Meta<typeof ThemeProviderDemo>;
+});
 
-export default meta;
-
-type Story = StoryObj<typeof meta>;
-
-export const Default: Story = {
+export const Default = meta.story({
   render: (args, { globals }) => (
     <ThemeProviderDemo
       {...args}
@@ -233,9 +229,9 @@ export const Default: Story = {
     await expect(canvas.getByTestId('theme-mode')).toHaveTextContent('light');
     await expect(canvas.getByTestId('dark-mode')).toHaveTextContent('false');
   },
-};
+});
 
-export const OutsideProvider: Story = {
+export const OutsideProvider = meta.story({
   parameters: {
     docs: {
       description: {
@@ -268,4 +264,4 @@ export const OutsideProvider: Story = {
       canvas.queryByTestId('provider-error'),
     ).not.toBeInTheDocument();
   },
-};
+});

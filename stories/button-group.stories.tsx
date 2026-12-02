@@ -1,4 +1,3 @@
-import type { Meta, StoryObj } from '@storybook/react-vite';
 import {
   Bold,
   ChevronDown,
@@ -25,6 +24,7 @@ import {
   DropdownMenuPortal,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
+import preview from '../.storybook/preview';
 
 type SplitButtonProps = {
   groupLabel: string;
@@ -73,7 +73,7 @@ function SplitButton({
   );
 }
 
-const meta = {
+const meta = preview.meta({
   title: 'Components/Button Group',
   component: ButtonGroup,
   parameters: {
@@ -102,13 +102,9 @@ const meta = {
     },
     className: { table: { disable: true } },
   },
-} satisfies Meta<typeof ButtonGroup>;
+});
 
-export default meta;
-
-type Story = StoryObj<typeof meta>;
-
-export const Default: Story = {
+export const Default = meta.story({
   render: (args) => (
     <div className="flex flex-wrap items-start gap-10">
       <div className="grid gap-2">
@@ -170,9 +166,9 @@ export const Default: Story = {
     });
     await expect(trigger).toHaveFocus();
   },
-};
+});
 
-export const FigmaExamples: Story = {
+export const FigmaExamples = meta.story({
   name: 'Examples',
   parameters: { controls: { include: [] } },
   render: (_args) => (
@@ -231,9 +227,9 @@ export const FigmaExamples: Story = {
       </div>
     </div>
   ),
-};
+});
 
-export const Orientation: Story = {
+export const Orientation = meta.story({
   args: {
     orientation: 'vertical',
   },
@@ -258,9 +254,9 @@ export const Orientation: Story = {
       </Button>
     </ButtonGroup>
   ),
-};
+});
 
-export const Sizes: Story = {
+export const Sizes = meta.story({
   parameters: { controls: { include: [] } },
   render: (_args) => (
     <div className="grid gap-4">
@@ -276,9 +272,9 @@ export const Sizes: Story = {
       ))}
     </div>
   ),
-};
+});
 
-export const SupportingContent: Story = {
+export const SupportingContent = meta.story({
   parameters: { controls: { include: [] } },
   render: (_args) => (
     <ButtonGroup aria-label="Branch actions">
@@ -288,9 +284,9 @@ export const SupportingContent: Story = {
       <Button variant="ghost">Compare</Button>
     </ButtonGroup>
   ),
-};
+});
 
-export const Nested: Story = {
+export const Nested = meta.story({
   parameters: { controls: { include: [] } },
   render: (_args) => (
     <ButtonGroup aria-label="Editor actions">
@@ -304,4 +300,4 @@ export const Nested: Story = {
       </ButtonGroup>
     </ButtonGroup>
   ),
-};
+});

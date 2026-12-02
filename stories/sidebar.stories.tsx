@@ -1,4 +1,3 @@
-import type { Meta, StoryObj } from '@storybook/react-vite';
 import {
   Brain,
   ChevronRight,
@@ -42,6 +41,7 @@ import {
   SidebarSeparator,
   SidebarTrigger,
 } from '@/components/ui/sidebar';
+import preview from '../.storybook/preview';
 
 type SidebarMenuButtonVariant = NonNullable<
   ComponentProps<typeof SidebarMenuButton>['variant']
@@ -64,7 +64,7 @@ type SidebarStoryArgs = Pick<
     variant: SidebarMenuButtonVariant;
   };
 
-const meta = {
+const meta = preview.type<{ args: SidebarStoryArgs }>().meta({
   title: 'Components/Sidebar',
   component: SidebarMenuButton,
   parameters: {
@@ -143,11 +143,7 @@ const meta = {
   decorators: [
     (Story, { args }) => <Story key={String(args.defaultCollapsed)} />,
   ],
-} satisfies Meta<SidebarStoryArgs>;
-
-export default meta;
-
-type Story = StoryObj<SidebarStoryArgs>;
+});
 
 const NAV_ITEMS = [
   { icon: Terminal, label: 'Playground' },
@@ -203,7 +199,7 @@ function BrandHeader({ subtitle = 'Enterprise' }: { subtitle?: string }) {
   );
 }
 
-export const Default: Story = {
+export const Default = meta.story({
   render: ({ active, disabled, size, variant }) => (
     <SidebarFrame label="Playground sidebar">
       <BrandHeader />
@@ -292,9 +288,9 @@ export const Default: Story = {
       );
     }
   },
-};
+});
 
-export const AsLinks: Story = {
+export const AsLinks = meta.story({
   name: 'As links',
   parameters: { controls: { include: [] } },
   render: (_args) => (
@@ -321,9 +317,9 @@ export const AsLinks: Story = {
       </SidebarContent>
     </SidebarFrame>
   ),
-};
+});
 
-export const WithDropdownMenu: Story = {
+export const WithDropdownMenu = meta.story({
   name: 'With dropdown menu',
   parameters: { controls: { include: [] } },
   render: (_args) => (
@@ -411,9 +407,9 @@ export const WithDropdownMenu: Story = {
       page.getByRole('menuitem', { name: /Research/ }),
     ).toHaveAttribute('data-highlighted', '');
   },
-};
+});
 
-export const GroupedItems: Story = {
+export const GroupedItems = meta.story({
   name: 'Grouped items',
   parameters: { controls: { include: [] } },
   render: (_args) => (
@@ -468,9 +464,9 @@ export const GroupedItems: Story = {
       </SidebarContent>
     </SidebarFrame>
   ),
-};
+});
 
-export const CollapsedIconOnly: Story = {
+export const CollapsedIconOnly = meta.story({
   name: 'Collapsed icon only',
   parameters: { controls: { include: [] } },
   render: (_args) => (
@@ -525,9 +521,9 @@ export const CollapsedIconOnly: Story = {
     await userEvent.hover(models);
     await expect(page.getByRole('tooltip')).toHaveTextContent('Models');
   },
-};
+});
 
-export const NestedNavigation: Story = {
+export const NestedNavigation = meta.story({
   name: 'Nested navigation',
   parameters: { controls: { include: [] } },
   render: (_args) => (
@@ -569,4 +565,4 @@ export const NestedNavigation: Story = {
       </SidebarContent>
     </SidebarFrame>
   ),
-};
+});

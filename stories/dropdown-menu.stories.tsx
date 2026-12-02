@@ -1,4 +1,3 @@
-import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
 import {
   DropdownMenu,
@@ -12,8 +11,9 @@ import {
   DropdownMenuSubmenu,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
+import preview from '../.storybook/preview';
 
-const meta = {
+const meta = preview.meta({
   title: 'Components/Dropdown Menu',
   component: DropdownMenuTrigger,
   parameters: {
@@ -102,13 +102,9 @@ const meta = {
       control: false,
     },
   },
-} satisfies Meta<typeof DropdownMenuTrigger>;
+});
 
-export default meta;
-
-type Story = StoryObj<typeof meta>;
-
-export const Default: Story = {
+export const Default = meta.story({
   render: (args) => (
     <DropdownMenu>
       <DropdownMenuTrigger {...args} />
@@ -131,9 +127,9 @@ export const Default: Story = {
       </DropdownMenuPortal>
     </DropdownMenu>
   ),
-};
+});
 
-export const WithCheckboxItems: Story = {
+export const WithCheckboxItems = meta.story({
   parameters: {
     controls: { include: [] },
   },
@@ -166,9 +162,9 @@ export const WithCheckboxItems: Story = {
       </DropdownMenu>
     );
   },
-};
+});
 
-export const WithSubmenu: Story = {
+export const WithSubmenu = meta.story({
   parameters: {
     controls: { include: [] },
   },
@@ -190,9 +186,9 @@ export const WithSubmenu: Story = {
       </DropdownMenuPortal>
     </DropdownMenu>
   ),
-};
+});
 
-export const TriggerVariants: Story = {
+export const TriggerVariants = meta.story({
   parameters: { controls: { include: [] } },
   render: ({ disabled }) => (
     <div className="flex items-center gap-6">
@@ -219,4 +215,4 @@ export const TriggerVariants: Story = {
       </DropdownMenu>
     </div>
   ),
-};
+});

@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react-vite';
+import type { ArgTypes } from '@storybook/react-vite';
 import { type ComponentProps, Fragment, type ReactNode } from 'react';
 import { expect, userEvent, waitFor, within } from 'storybook/test';
 import {
@@ -22,6 +22,7 @@ import {
   FieldError,
   FieldLabel,
 } from '@/components/ui/field';
+import preview from '../.storybook/preview';
 
 interface Framework {
   label: string;
@@ -175,9 +176,9 @@ function ComboboxPreview({
 // leaves out. Plumbing is hidden; the rest stays a docs-only row.
 const docgenOnlyArgTypes = {
   style: { table: { disable: true } },
-};
+} satisfies ArgTypes;
 
-const meta = {
+const meta = preview.type<{ args: ComboboxStoryArgs }>().meta({
   title: 'Components/Combobox',
   component: ComboboxInput,
   parameters: {
@@ -270,13 +271,9 @@ const meta = {
     onValueChange: { table: { disable: true } },
     ...docgenOnlyArgTypes,
   },
-} satisfies Meta<ComboboxStoryArgs>;
+});
 
-export default meta;
-
-type Story = StoryObj<ComboboxStoryArgs>;
-
-export const Default: Story = {
+export const Default = meta.story({
   render: (args) => <ComboboxPreview args={args} label="Framework" />,
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
@@ -303,17 +300,17 @@ export const Default: Story = {
       expect(page.queryByRole('listbox')).not.toBeInTheDocument();
     });
   },
-};
+});
 
-export const SingleOpen: Story = {
+export const SingleOpen = meta.story({
   name: 'Single select — open',
   parameters: { controls: { include: [] } },
   render: (args) => (
     <ComboboxPreview args={args} defaultOpen label="Framework" />
   ),
-};
+});
 
-export const MultiSelectOpen: Story = {
+export const MultiSelectOpen = meta.story({
   name: 'Multi-select — open',
   args: { multiple: true, placeholder: 'Select frameworks…' },
   parameters: { controls: { include: [] } },
@@ -325,9 +322,9 @@ export const MultiSelectOpen: Story = {
       label="Frameworks"
     />
   ),
-};
+});
 
-export const Grouped: Story = {
+export const Grouped = meta.story({
   name: 'Grouped options',
   parameters: { controls: { include: [] } },
   render: (args) => (
@@ -349,9 +346,9 @@ export const Grouped: Story = {
       )}
     </ComboboxPreview>
   ),
-};
+});
 
-export const NoResults: Story = {
+export const NoResults = meta.story({
   name: 'No results',
   parameters: { controls: { include: [] } },
   render: (args) => (
@@ -369,9 +366,9 @@ export const NoResults: Story = {
     );
     await expect(page.queryByRole('option')).not.toBeInTheDocument();
   },
-};
+});
 
-export const Clearable: Story = {
+export const Clearable = meta.story({
   name: 'Clear affordance',
   args: { clearable: true },
   parameters: { controls: { include: [] } },
@@ -391,9 +388,9 @@ export const Clearable: Story = {
       />
     </div>
   ),
-};
+});
 
-export const Invalid: Story = {
+export const Invalid = meta.story({
   args: { invalid: true },
   parameters: { controls: { include: [] } },
   render: (args) => (
@@ -403,9 +400,9 @@ export const Invalid: Story = {
       label="Framework"
     />
   ),
-};
+});
 
-export const Typeahead: Story = {
+export const Typeahead = meta.story({
   name: 'Typeahead filtering',
   parameters: { controls: { include: [] } },
   render: (args) => (
@@ -427,4 +424,4 @@ export const Typeahead: Story = {
       page.queryByRole('option', { name: 'Next.js' }),
     ).not.toBeInTheDocument();
   },
-};
+});

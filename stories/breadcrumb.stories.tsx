@@ -5,7 +5,7 @@ import {
   Stories,
   Title,
 } from '@storybook/addon-docs/blocks';
-import type { Meta, StoryContext, StoryObj } from '@storybook/react-vite';
+import type { StoryContext } from '@storybook/react-vite';
 import type { ComponentProps } from 'react';
 import { expect, userEvent, waitFor, within } from 'storybook/test';
 import {
@@ -21,6 +21,7 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator,
 } from '@/components/ui/breadcrumb';
+import preview from '../.storybook/preview';
 
 type BreadcrumbCollapsedVariant = 'ellipsis' | 'dropdown';
 type BreadcrumbPreviewVariant = 'default' | BreadcrumbCollapsedVariant;
@@ -107,7 +108,7 @@ function getBreadcrumbSource(variant: unknown) {
   return defaultBreadcrumbSource;
 }
 
-const meta = {
+const meta = preview.type<{ args: BreadcrumbStoryArgs }>().meta({
   title: 'Components/Breadcrumb',
   component: Breadcrumb,
   parameters: {
@@ -153,11 +154,7 @@ const meta = {
     },
     className: { table: { disable: true } },
   },
-} satisfies Meta<BreadcrumbStoryArgs>;
-
-export default meta;
-
-type Story = StoryObj<BreadcrumbStoryArgs>;
+});
 
 function DefaultBreadcrumb() {
   return (
@@ -256,7 +253,7 @@ async function verifyCollapsedMenu(
   await waitFor(() => expect(hiddenAncestor).not.toBeInTheDocument());
 }
 
-export const Default: Story = {
+export const Default = meta.story({
   parameters: {
     docs: {
       description: {
@@ -281,9 +278,9 @@ export const Default: Story = {
       <CollapsedBreadcrumb variant={selectedVariant} />
     );
   },
-};
+});
 
-export const Ellipsis: Story = {
+export const Ellipsis = meta.story({
   parameters: {
     controls: { include: [] },
     docs: {
@@ -301,9 +298,9 @@ export const Ellipsis: Story = {
   play: async ({ canvasElement }) => {
     await verifyCollapsedMenu(canvasElement, 'Show more breadcrumbs');
   },
-};
+});
 
-export const Dropdown: Story = {
+export const Dropdown = meta.story({
   parameters: {
     controls: { include: [] },
     docs: {
@@ -321,9 +318,9 @@ export const Dropdown: Story = {
   play: async ({ canvasElement }) => {
     await verifyCollapsedMenu(canvasElement, 'Breadcrumb');
   },
-};
+});
 
-export const RenderAsLink: Story = {
+export const RenderAsLink = meta.story({
   name: 'Render as link',
   parameters: {
     controls: { include: [] },
@@ -355,4 +352,4 @@ export const RenderAsLink: Story = {
       </BreadcrumbList>
     </Breadcrumb>
   ),
-};
+});

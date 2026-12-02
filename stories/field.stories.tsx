@@ -1,8 +1,8 @@
-import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Field, FieldDescription, FieldLabel } from '@/components/ui/field';
 import { Switch } from '@/components/ui/switch';
+import preview from '../.storybook/preview';
 
-const meta = {
+const meta = preview.meta({
   title: 'Components/Field',
   component: Field,
   parameters: { layout: 'centered' },
@@ -60,14 +60,10 @@ const meta = {
       control: false,
     },
   },
-} satisfies Meta<typeof Field>;
-
-export default meta;
-
-type Story = StoryObj<typeof meta>;
+});
 
 /** Vertical stack — the default layout for a labeled control. */
-export const Default: Story = {
+export const Default = meta.story({
   render: (args) => (
     <Field {...args} className="w-64">
       <FieldLabel>Enable copy</FieldLabel>
@@ -75,10 +71,10 @@ export const Default: Story = {
       <FieldDescription>Allow users to copy this environment</FieldDescription>
     </Field>
   ),
-};
+});
 
 /** Inline layout — label and description on the left, control on the right. */
-export const Inline: Story = {
+export const Inline = meta.story({
   parameters: { controls: { include: [] } },
   render: (args) => (
     <Field
@@ -94,4 +90,4 @@ export const Inline: Story = {
       <Switch defaultChecked />
     </Field>
   ),
-};
+});

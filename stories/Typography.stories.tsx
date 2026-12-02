@@ -1,5 +1,5 @@
-import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Check, X } from 'lucide-react';
+import preview from '../.storybook/preview';
 
 // The brand families, resolved from the theme tokens (loaded as webfonts in
 // `.storybook/preview.ts`): `--font-sans` is Geist, `--font-mono` is IBM Plex
@@ -407,19 +407,15 @@ function StyleRow({ style }: { style: TextStyle }) {
   );
 }
 
-const meta = {
+const meta = preview.meta({
   title: 'Style Guide/Typography',
   // Opt out of the globally-enabled autodocs page; these are visual reference
   // stories, browsed directly rather than through a generated Docs entry.
   tags: ['!autodocs'],
   parameters: { layout: 'fullscreen' },
-} satisfies Meta;
+});
 
-export default meta;
-
-type Story = StoryObj<typeof meta>;
-
-export const Foundations: Story = {
+export const Foundations = meta.story({
   name: 'Foundations',
   render: () => (
     <div className="space-y-10 bg-background p-8 text-foreground">
@@ -506,9 +502,9 @@ export const Foundations: Story = {
       </section>
     </div>
   ),
-};
+});
 
-export const TypeScale: Story = {
+export const TypeScale = meta.story({
   name: 'Type scale',
   render: () => (
     <div className="space-y-12 bg-background p-8 text-foreground">
@@ -530,9 +526,9 @@ export const TypeScale: Story = {
       ))}
     </div>
   ),
-};
+});
 
-export const Usage: Story = {
+export const Usage = meta.story({
   name: 'Usage guidelines',
   render: () => (
     <div className="grid gap-6 bg-background p-8 text-foreground lg:grid-cols-2">
@@ -566,9 +562,9 @@ export const Usage: Story = {
       </section>
     </div>
   ),
-};
+});
 
-export const Accessibility: Story = {
+export const Accessibility = meta.story({
   name: 'Accessibility',
   render: () => (
     <div className="grid gap-4 bg-background p-8 text-foreground md:grid-cols-2">
@@ -590,4 +586,4 @@ export const Accessibility: Story = {
       ))}
     </div>
   ),
-};
+});

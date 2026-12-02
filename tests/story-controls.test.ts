@@ -1,4 +1,3 @@
-import type { Meta, StoryObj } from '@storybook/react-vite';
 import { describe, expect, it } from 'vitest';
 
 /**
@@ -13,45 +12,67 @@ import { describe, expect, it } from 'vitest';
  * *uses* the args it takes, and rule 8's remount keying.
  */
 
-type StoryModule = {
-  default?: Meta<unknown>;
-  [name: string]: unknown;
-};
-
-const modules = import.meta.glob<StoryModule>('../stories/*.stories.tsx', {
-  eager: true,
-});
-
-/** Only `Components/*` stories follow the convention; Foundations pages don't. */
-const componentStories = Object.entries(modules)
-  .map(([path, mod]) => ({ path: path.replace('../', ''), mod }))
-  .filter(({ mod }) => mod.default?.title?.startsWith('Components/'))
-  .sort((a, b) => a.path.localeCompare(b.path));
-
-type Story = StoryObj<unknown> & {
+type Annotations = {
+  title?: string;
   args?: Record<string, unknown>;
   argTypes?: Record<string, unknown>;
   render?: (...args: unknown[]) => unknown;
   parameters?: { controls?: { include?: unknown } };
 };
 
+/** The runtime shape of a CSF 4 story made by `meta.story()`. */
+type CsfStory = {
+  _tag: 'Story';
+  input: Annotations;
+  meta: { input: Annotations };
+};
+
+const modules = import.meta.glob<Record<string, unknown>>(
+  '../stories/*.stories.tsx',
+  { eager: true },
+);
+
+function isCsfStory(value: unknown): value is CsfStory {
+  return (
+    typeof value === 'object' &&
+    value !== null &&
+    (value as { _tag?: unknown })._tag === 'Story'
+  );
+}
+
+/** Every story file, with its meta and story annotations. */
+const storyFiles = Object.entries(modules)
+  .map(([path, mod]) => {
+    const exported = Object.entries(mod).filter(
+      ([name]) => name !== '__namedExportsOrder',
+    );
+    const stories = exported
+      .filter(([, value]) => isCsfStory(value))
+      .map(([name, value]) => [name, (value as CsfStory).input] as const);
+    // Every story of a file shares one meta.
+    const first = exported.map(([, value]) => value).find(isCsfStory);
+
+    return {
+      path: path.replace('../', ''),
+      exported,
+      meta: first?.meta.input,
+      stories,
+    };
+  })
+  .sort((a, b) => a.path.localeCompare(b.path));
+
+/** Only `Components/*` stories follow the convention; Foundations pages don't. */
+const componentStories = storyFiles.filter(({ meta }) =>
+  meta?.title?.startsWith('Components/'),
+);
+
 /**
  * Storybook derives `__isArgsStory` from `render && render.length > 0`, and
  * skips `controls.include` when it is false. `undefined` means the renderer
  * supplies an args-taking default render, which is always fine.
  */
-function renderArity(story: Story): number | undefined {
+function renderArity(story: Annotations): number | undefined {
   return typeof story.render === 'function' ? story.render.length : undefined;
-}
-
-function getStories(mod: StoryModule): [string, Story][] {
-  return Object.entries(mod).filter(
-    ([name, value]) =>
-      name !== 'default' &&
-      name !== '__namedExportsOrder' &&
-      typeof value === 'object' &&
-      value !== null,
-  ) as [string, Story][];
 }
 
 /**
@@ -84,9 +105,19 @@ it('finds every component story', () => {
   expect(componentStories.length).toBeGreaterThanOrEqual(23);
 });
 
-describe.each(componentStories)('$path', ({ mod }) => {
-  const stories = getStories(mod);
+describe.each(storyFiles)('$path', ({ exported }) => {
+  it('exports only CSF 4 stories made by meta.story()', () => {
+    // CSF 3 object stories and a default-exported meta would still load, so
+    // nothing else catches a story written in the old format.
+    const legacy = exported
+      .filter(([, value]) => !isCsfStory(value))
+      .map(([name]) => name);
 
+    expect(legacy).toEqual([]);
+  });
+});
+
+describe.each(componentStories)('$path', ({ meta, stories }) => {
   it('exports a Default playground', () => {
     expect(stories.map(([name]) => name)).toContain('Default');
   });
@@ -113,8 +144,8 @@ describe.each(componentStories)('$path', ({ mod }) => {
   it('seeds every knob whose control would otherwise need a click', () => {
     // Where `undefined` is itself a meaningful state, the knob models it as an
     // explicit `auto` option — see `showSwipeHandle` in drawer, `role` in alert.
-    const argTypes = mod.default?.argTypes ?? {};
-    const args = (mod.default?.args ?? {}) as Record<string, unknown>;
+    const argTypes = meta?.argTypes ?? {};
+    const args = (meta?.args ?? {}) as Record<string, unknown>;
 
     const unseeded = Object.entries(argTypes)
       .filter(([, argType]) =>
@@ -159,7 +190,7 @@ describe.each(componentStories)('$path', ({ mod }) => {
 
   it('uses no radio controls', () => {
     const radios = [
-      ...Object.entries(mod.default?.argTypes ?? {}).map(
+      ...Object.entries(meta?.argTypes ?? {}).map(
         ([prop, argType]) => ['meta', prop, argType] as const,
       ),
       ...stories.flatMap(([name, story]) =>
@@ -178,7 +209,7 @@ describe.each(componentStories)('$path', ({ mod }) => {
 
   it('documents the controlled counterpart of every uncontrolled default', () => {
     // Consumers need to know the controlled prop exists.
-    const argTypes = mod.default?.argTypes ?? {};
+    const argTypes = meta?.argTypes ?? {};
     const missing = Object.keys(argTypes)
       .map((key) => /^default([A-Z]\w*)$/.exec(key))
       .filter((match): match is RegExpExecArray => match !== null)
@@ -189,7 +220,7 @@ describe.each(componentStories)('$path', ({ mod }) => {
   });
 
   it('describes every prop left visible in the props table', () => {
-    const argTypes = (mod.default?.argTypes ?? {}) as Record<
+    const argTypes = (meta?.argTypes ?? {}) as Record<
       string,
       { description?: string; table?: { disable?: boolean } }
     >;

@@ -1,4 +1,3 @@
-import type { Meta, StoryObj } from '@storybook/react-vite';
 import type { ComponentProps, ReactNode } from 'react';
 import { expect, userEvent, waitFor, within } from 'storybook/test';
 import {
@@ -17,6 +16,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
+import preview from '../.storybook/preview';
 
 interface SelectOption {
   label: string;
@@ -139,7 +139,7 @@ function SelectPreview({
   );
 }
 
-const meta = {
+const meta = preview.type<{ args: SelectStoryArgs }>().meta({
   title: 'Components/Select',
   component: SelectTrigger,
   parameters: {
@@ -212,13 +212,9 @@ const meta = {
     nativeButton: { table: { disable: true } },
     style: { table: { disable: true } },
   },
-} satisfies Meta<SelectStoryArgs>;
+});
 
-export default meta;
-
-type Story = StoryObj<SelectStoryArgs>;
-
-export const Default: Story = {
+export const Default = meta.story({
   render: (args) => (
     <SelectPreview
       args={args}
@@ -258,9 +254,9 @@ export const Default: Story = {
       expect(page.queryByRole('listbox')).not.toBeInTheDocument();
     });
   },
-};
+});
 
-export const Groups: Story = {
+export const Groups = meta.story({
   // `disabled` is left out — it would hide what the story shows.
   parameters: {
     controls: {
@@ -293,9 +289,9 @@ export const Groups: Story = {
       </SelectGroup>
     </SelectPreview>
   ),
-};
+});
 
-export const Scrollable: Story = {
+export const Scrollable = meta.story({
   parameters: {
     controls: {
       include: [],
@@ -310,9 +306,9 @@ export const Scrollable: Story = {
       placeholder="Select a timezone"
     />
   ),
-};
+});
 
-export const Disabled: Story = {
+export const Disabled = meta.story({
   args: { disabled: true },
   parameters: { controls: { include: [] } },
   render: (args) => (
@@ -323,9 +319,9 @@ export const Disabled: Story = {
       placeholder="Select a framework"
     />
   ),
-};
+});
 
-export const Invalid: Story = {
+export const Invalid = meta.story({
   args: { invalid: true },
   parameters: { controls: { include: [] } },
   render: (args) => (
@@ -336,4 +332,4 @@ export const Invalid: Story = {
       placeholder="Select a framework"
     />
   ),
-};
+});

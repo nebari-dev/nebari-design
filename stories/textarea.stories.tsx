@@ -1,5 +1,4 @@
 import { Field as FieldPrimitive } from '@base-ui/react/field';
-import type { Meta, StoryObj } from '@storybook/react-vite';
 import {
   Field,
   FieldDescription,
@@ -7,8 +6,9 @@ import {
   FieldLabel,
 } from '@/components/ui/field';
 import { Textarea } from '@/components/ui/textarea';
+import preview from '../.storybook/preview';
 
-const meta = {
+const meta = preview.meta({
   title: 'Components/Textarea',
   component: Textarea,
   parameters: { layout: 'centered' },
@@ -73,31 +73,27 @@ const meta = {
       </div>
     ),
   ],
-} satisfies Meta<typeof Textarea>;
+});
 
-export default meta;
+export const Default = meta.story();
 
-type Story = StoryObj<typeof meta>;
-
-export const Default: Story = {};
-
-export const Filled: Story = {
+export const Filled = meta.story({
   args: { defaultValue: 'A short description of this environment.' },
   parameters: { controls: { include: [] } },
-};
+});
 
 /** Disabled is dimmed, non-interactive, and cannot be resized. */
-export const Disabled: Story = {
+export const Disabled = meta.story({
   args: { disabled: true },
   parameters: { controls: { include: [] } },
-};
+});
 
 /**
  * The error state pairs the 2px `destructive` outline with a trailing
  * `triangle-alert` icon and a `FieldError` message, so it's conveyed by more
  * than color alone (WCAG 1.4.1).
  */
-export const WithError: Story = {
+export const WithError = meta.story({
   args: { 'aria-invalid': true },
   parameters: { controls: { include: [] } },
   render: (args) => (
@@ -107,10 +103,10 @@ export const WithError: Story = {
       <FieldError match>This field is required.</FieldError>
     </Field>
   ),
-};
+});
 
 /** Composed in a `Field` — rendered as the control so it auto-associates. */
-export const WithField: Story = {
+export const WithField = meta.story({
   args: { placeholder: 'Describe this environment…' },
   parameters: {
     controls: { include: [] },
@@ -122,4 +118,4 @@ export const WithField: Story = {
       <FieldDescription>Markdown is supported.</FieldDescription>
     </Field>
   ),
-};
+});

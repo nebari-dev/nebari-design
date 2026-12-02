@@ -1,4 +1,3 @@
-import type { Meta, StoryObj } from '@storybook/react-vite';
 import type { ComponentProps } from 'react';
 import {
   Field,
@@ -7,6 +6,7 @@ import {
   FieldLabel,
 } from '@/components/ui/field';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
+import preview from '../.storybook/preview';
 
 type RadioGroupStoryArgs = ComponentProps<typeof RadioGroupItem> &
   Pick<ComponentProps<typeof RadioGroup>, 'orientation'>;
@@ -45,7 +45,7 @@ function PlanOptions({
   ));
 }
 
-const meta = {
+const meta = preview.type<{ args: RadioGroupStoryArgs }>().meta({
   title: 'Components/Radio Group',
   component: RadioGroupItem,
   parameters: {
@@ -121,18 +121,14 @@ const meta = {
       control: false,
     },
   },
-} satisfies Meta<RadioGroupStoryArgs>;
-
-export default meta;
-
-type Story = StoryObj<RadioGroupStoryArgs>;
+});
 
 /**
  * The default option layout. `RadioGroup` provides mutually exclusive
  * selection — picking one option clears the others. Always give the group an
  * accessible name (here via `aria-label`, or a `Field` label — see below).
  */
-export const Default: Story = {
+export const Default = meta.story({
   render: ({ orientation, value: _value, ...args }) => (
     <div className={orientation === 'horizontal' ? 'w-[28rem]' : 'w-72'}>
       <RadioGroup
@@ -144,13 +140,13 @@ export const Default: Story = {
       </RadioGroup>
     </div>
   ),
-};
+});
 
 /**
  * Pass `description` to add supplementary text beneath an option's label. It is
  * wired to the radio as its accessible description.
  */
-export const WithDescription: Story = {
+export const WithDescription = meta.story({
   name: 'With description',
   parameters: { controls: { include: [] } },
   render: ({ disabled, readOnly, variant }) => (
@@ -165,13 +161,13 @@ export const WithDescription: Story = {
       </RadioGroup>
     </div>
   ),
-};
+});
 
 /**
  * Use `orientation="horizontal"` to arrange related radio options in a
  * wrapping row. The group still owns the single-selection behavior.
  */
-export const Horizontal: Story = {
+export const Horizontal = meta.story({
   args: { orientation: 'horizontal' },
   parameters: {
     controls: { include: [] },
@@ -187,13 +183,13 @@ export const Horizontal: Story = {
       </RadioGroup>
     </div>
   ),
-};
+});
 
 /**
  * The `box` variant turns each option into a bordered, fully clickable card.
  * Reach for it when options carry more content or need a larger hit target.
  */
-export const Box: Story = {
+export const Box = meta.story({
   args: { variant: 'box' },
   parameters: { controls: { include: [] } },
   render: ({ disabled, readOnly, variant }) => (
@@ -208,13 +204,13 @@ export const Box: Story = {
       </RadioGroup>
     </div>
   ),
-};
+});
 
 /**
  * Individual options can be disabled within an otherwise-interactive group, or
  * the whole group can be disabled at once.
  */
-export const Disabled: Story = {
+export const Disabled = meta.story({
   parameters: { controls: { include: [] } },
   render: ({ variant }) => (
     <div className="flex flex-col gap-8">
@@ -245,13 +241,13 @@ export const Disabled: Story = {
       </div>
     </div>
   ),
-};
+});
 
 /**
  * Composed with `Field` for the standard form pattern: a question label, an
  * optional description, and the radio group — all associated for accessibility.
  */
-export const WithField: Story = {
+export const WithField = meta.story({
   parameters: { controls: { include: [] } },
   render: ({ disabled, variant }) => (
     <Field className="w-80">
@@ -268,7 +264,7 @@ export const WithField: Story = {
       </RadioGroup>
     </Field>
   ),
-};
+});
 
 /**
  * Error state belongs to the group (the question), not to individual radios — a
@@ -284,7 +280,7 @@ export const WithField: Story = {
  * option is a valid choice, so the visual cue belongs to the error message, not
  * the radios. The cue clears as soon as the user selects an option.
  */
-export const Invalid: Story = {
+export const Invalid = meta.story({
   parameters: { controls: { include: [] } },
   render: ({ variant }) => (
     <Field className="w-80" invalid>
@@ -301,4 +297,4 @@ export const Invalid: Story = {
       </FieldError>
     </Field>
   ),
-};
+});

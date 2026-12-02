@@ -1,4 +1,3 @@
-import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, userEvent, waitFor, within } from 'storybook/test';
 import { DatePicker } from '@/components/ui/date-picker';
 import {
@@ -7,6 +6,7 @@ import {
   formatSegmentDate,
   startOfMonth,
 } from '@/lib/date';
+import preview from '../.storybook/preview';
 
 const storyToday = new Date();
 const storyMonth = startOfMonth(storyToday);
@@ -17,7 +17,7 @@ function getSegmentInputValue(digits: string) {
   return `${digits.slice(0, 2)}/${digits.slice(2, 4)}/${digits.slice(4)}`;
 }
 
-const meta = {
+const meta = preview.meta({
   title: 'Components/Date Picker',
   component: DatePicker,
   parameters: {
@@ -135,13 +135,9 @@ const meta = {
     // `defaultTime` is mount-only, so the key forces a remount when it changes.
     (Story, { args }) => <Story key={String(args.defaultTime)} />,
   ],
-} satisfies Meta<typeof DatePicker>;
+});
 
-export default meta;
-
-type Story = StoryObj<typeof meta>;
-
-export const Default: Story = {
+export const Default = meta.story({
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     const page = within(canvasElement.ownerDocument.body);
@@ -169,9 +165,9 @@ export const Default: Story = {
       expect(trigger).toHaveTextContent(formatDate(storyToday, 'long'));
     });
   },
-};
+});
 
-export const Examples: Story = {
+export const Examples = meta.story({
   parameters: {
     controls: { include: [] },
     docs: {
@@ -209,9 +205,9 @@ export const Examples: Story = {
       />
     </div>
   ),
-};
+});
 
-export const SegmentedTyping: Story = {
+export const SegmentedTyping = meta.story({
   args: {
     label: 'Segmented date',
     type: 'segmented',
@@ -238,9 +234,9 @@ export const SegmentedTyping: Story = {
     await expect(input).toHaveValue(getSegmentInputValue(storySegmentDigits));
     await expect(input).toHaveAccessibleDescription('Editing year segment.');
   },
-};
+});
 
-export const SegmentedInvalid: Story = {
+export const SegmentedInvalid = meta.story({
   args: {
     label: 'Segmented date',
     type: 'segmented',
@@ -271,4 +267,4 @@ export const SegmentedInvalid: Story = {
       'Editing year segment. Enter a valid date.',
     );
   },
-};
+});

@@ -114,6 +114,9 @@ for what is available in the registry today.
 The registry manifest lives in `registry.json`, and component source lives under
 `registry/nebari/`. The `/nebari-component` skill described in
 [AI skills](#contributing-to-this-registry) encodes the house recipe for adding
-a component. See the
+a component. Stories are written in CSF 4: `.storybook/preview.ts` exports a
+`definePreview` factory, each story file builds its meta with `preview.meta()`,
+and each story is a `meta.story()` call, so stories are type-checked without
+`satisfies Meta` or casts. See the
 [README](https://github.com/nebari-dev/nebari-design#readme) for the full
 contributor guide.

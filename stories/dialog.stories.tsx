@@ -1,5 +1,4 @@
 // biome-ignore-all lint/a11y/noNoninteractiveTabindex: dialog scroll containers need keyboard access.
-import type { Meta, StoryObj } from '@storybook/react-vite';
 import type { ComponentProps, ReactNode } from 'react';
 import { useState } from 'react';
 import { expect, userEvent, waitFor, within } from 'storybook/test';
@@ -14,6 +13,7 @@ import {
   DialogTitle,
   DialogTrigger,
 } from '@/components/ui/dialog';
+import preview from '../.storybook/preview';
 
 // Storybook args serialize as strings, so `boolean | 'trap-focus'` is keyed by string.
 const MODAL_BY_KEY = {
@@ -53,7 +53,7 @@ function DialogRoot({
   );
 }
 
-const meta = {
+const meta = preview.type<{ args: DialogStoryArgs }>().meta({
   title: 'Components/Dialog',
   component: DialogContent,
   parameters: {
@@ -135,11 +135,7 @@ const meta = {
     // `defaultOpen` is mount-only, so the key forces a remount when it changes.
     (Story, { args }) => <Story key={String(args.defaultOpen)} />,
   ],
-} satisfies Meta<DialogStoryArgs>;
-
-export default meta;
-
-type Story = StoryObj<DialogStoryArgs>;
+});
 
 const workspaceShareUrl = 'https://nebari.example/workspaces/analytics';
 
@@ -232,7 +228,7 @@ function ShareWorkspaceDialog(args: DialogStoryArgs) {
   );
 }
 
-export const Default: Story = {
+export const Default = meta.story({
   render: (args) => (
     <DialogRoot {...args}>
       <DialogTrigger render={<Button />}>Open Dialog</DialogTrigger>
@@ -263,9 +259,9 @@ export const Default: Story = {
       expect(dialog).toBeVisible();
     });
   },
-};
+});
 
-export const GenericDialog: Story = {
+export const GenericDialog = meta.story({
   parameters: { controls: { include: [] } },
   render: (args) => (
     <DialogRoot {...args}>
@@ -287,9 +283,9 @@ export const GenericDialog: Story = {
       </DialogContent>
     </DialogRoot>
   ),
-};
+});
 
-export const DeleteConfirmation: Story = {
+export const DeleteConfirmation = meta.story({
   parameters: { controls: { include: [] } },
   render: (args) => (
     <DialogRoot {...args}>
@@ -315,18 +311,18 @@ export const DeleteConfirmation: Story = {
       </DialogContent>
     </DialogRoot>
   ),
-};
+});
 
-export const CustomCloseButton: Story = {
+export const CustomCloseButton = meta.story({
   parameters: {
     controls: {
       include: [],
     },
   },
   render: (args) => <ShareWorkspaceDialog {...args} />,
-};
+});
 
-export const StickyFooter: Story = {
+export const StickyFooter = meta.story({
   parameters: { controls: { include: [] } },
   render: (args) => (
     <DialogRoot {...args}>
@@ -383,9 +379,9 @@ export const StickyFooter: Story = {
     updates.scrollTop = 80;
     await expect(updates.scrollTop).toBeGreaterThan(0);
   },
-};
+});
 
-export const ScrollableContent: Story = {
+export const ScrollableContent = meta.story({
   parameters: { controls: { include: [] } },
   render: (args) => (
     <DialogRoot {...args}>
@@ -435,4 +431,4 @@ export const ScrollableContent: Story = {
     activityLog.scrollTop = 80;
     await expect(activityLog.scrollTop).toBeGreaterThan(0);
   },
-};
+});

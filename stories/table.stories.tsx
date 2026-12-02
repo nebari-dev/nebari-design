@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react-vite';
+import type { ArgTypes } from '@storybook/react-vite';
 import { CopyIcon, Trash2Icon } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { Button } from '@/components/ui/button';
@@ -12,6 +12,7 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table';
+import preview from '../.storybook/preview';
 
 const environments = [
   {
@@ -150,9 +151,9 @@ const docgenOnlyArgTypes = {
     description: 'Accessible name for the horizontal scroll container.',
     control: false,
   },
-};
+} satisfies ArgTypes;
 
-const meta = {
+const meta = preview.type<{ args: TableStoryArgs }>().meta({
   title: 'Components/Table',
   parameters: {
     layout: 'centered',
@@ -189,21 +190,17 @@ const meta = {
     },
     ...docgenOnlyArgTypes,
   },
-} satisfies Meta<TableStoryArgs>;
+});
 
-export default meta;
-
-type Story = StoryObj<typeof meta>;
-
-export const Default: Story = {
+export const Default = meta.story({
   render: (args) => (
     <TableFrame>
       <EnvironmentTable {...args} />
     </TableFrame>
   ),
-};
+});
 
-export const WithFooter: Story = {
+export const WithFooter = meta.story({
   name: 'With footer',
   // The footer row spans the data columns, so the actions column affects it.
   parameters: { controls: { include: [] } },
@@ -215,9 +212,9 @@ export const WithFooter: Story = {
       <EnvironmentTable {...args} />
     </TableFrame>
   ),
-};
+});
 
-export const Actions: Story = {
+export const Actions = meta.story({
   parameters: { controls: { include: [] } },
   args: {
     showActions: true,
@@ -227,9 +224,9 @@ export const Actions: Story = {
       <EnvironmentTable {...args} />
     </TableFrame>
   ),
-};
+});
 
-export const EmptyState: Story = {
+export const EmptyState = meta.story({
   name: 'Empty state',
   // The placeholder cell's `colSpan` tracks the actions column.
   parameters: { controls: { include: [] } },
@@ -241,4 +238,4 @@ export const EmptyState: Story = {
       <EnvironmentTable {...args} />
     </TableFrame>
   ),
-};
+});

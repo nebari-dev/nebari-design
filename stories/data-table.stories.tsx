@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react-vite';
+import type { ArgTypes } from '@storybook/react-vite';
 import {
   DownloadIcon,
   EllipsisIcon,
@@ -9,6 +9,7 @@ import {
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { DataTable, type DataTableColumnDef } from '@/components/ui/data-table';
+import preview from '../.storybook/preview';
 
 type Workspace = {
   id: string;
@@ -351,9 +352,9 @@ const docgenOnlyArgTypes = {
     description: 'Supporting copy shown when active filters return no rows.',
     control: false,
   },
-};
+} satisfies ArgTypes;
 
-const meta = {
+const meta = preview.type<{ args: DataTableStoryArgs }>().meta({
   title: 'Components/Data Table',
   component: WorkspaceDataTable,
   parameters: {
@@ -397,31 +398,27 @@ const meta = {
     },
     ...docgenOnlyArgTypes,
   },
-} satisfies Meta<DataTableStoryArgs>;
+});
 
-export default meta;
-
-type Story = StoryObj<typeof meta>;
-
-export const Default: Story = {
+export const Default = meta.story({
   render: (args) => <WorkspaceDataTable {...args} />,
-};
+});
 
-export const Empty: Story = {
+export const Empty = meta.story({
   args: { fixture: 'empty' },
   parameters: { controls: { include: [] } },
   render: (args) => <WorkspaceDataTable {...args} />,
-};
+});
 
-export const Loading: Story = {
+export const Loading = meta.story({
   args: { fixture: 'loading' },
   parameters: { controls: { include: [] } },
   render: (args) => <WorkspaceDataTable {...args} />,
-};
+});
 
-export const ErrorState: Story = {
+export const ErrorState = meta.story({
   name: 'Error',
   args: { fixture: 'error' },
   parameters: { controls: { include: [] } },
   render: (args) => <WorkspaceDataTable {...args} />,
-};
+});

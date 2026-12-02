@@ -1,7 +1,7 @@
-import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Skeleton } from '@/components/ui/skeleton';
+import preview from '../.storybook/preview';
 
-const meta = {
+const meta = preview.meta({
   title: 'Components/Skeleton',
   component: Skeleton,
   parameters: {
@@ -30,18 +30,14 @@ const meta = {
       table: { defaultValue: { summary: undefined } },
     },
   },
-} satisfies Meta<typeof Skeleton>;
-
-export default meta;
-
-type Story = StoryObj<typeof meta>;
+});
 
 const storyFrameClassName = 'w-[min(calc(100vw-3rem),856px)]';
 const exampleLabelClassName = 'font-medium text-foreground text-sm';
 
-export const Default: Story = {};
+export const Default = meta.story();
 
-export const Shapes: Story = {
+export const Shapes = meta.story({
   parameters: {
     controls: { include: [] },
     docs: {
@@ -70,9 +66,9 @@ export const Shapes: Story = {
       </div>
     </div>
   ),
-};
+});
 
-export const AnimationPrototype: Story = {
+export const AnimationPrototype = meta.story({
   parameters: {
     controls: { include: [] },
     docs: {
@@ -103,9 +99,9 @@ export const AnimationPrototype: Story = {
       </div>
     </div>
   ),
-};
+});
 
-export const Examples: Story = {
+export const Examples = meta.story({
   parameters: {
     controls: { include: [] },
     docs: {
@@ -168,4 +164,4 @@ export const Examples: Story = {
       </div>
     </div>
   ),
-};
+});

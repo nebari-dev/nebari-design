@@ -1,4 +1,3 @@
-import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useEffect } from 'react';
 import { expect, userEvent, within } from 'storybook/test';
 import { Button } from '@/components/ui/button';
@@ -7,6 +6,7 @@ import {
   type ThemeMode,
   useThemePreference,
 } from '@/hooks/use-theme-preference';
+import preview from '../.storybook/preview';
 import {
   THEME_MODE_LABELS,
   useReturnThemeToToolbar,
@@ -69,7 +69,7 @@ function ThemeToggleDemo({
   );
 }
 
-const meta = {
+const meta = preview.meta({
   title: 'Hooks/useThemePreference',
   component: ThemeToggleDemo,
   args: {
@@ -134,13 +134,9 @@ const meta = {
       },
     },
   },
-} satisfies Meta<typeof ThemeToggleDemo>;
+});
 
-export default meta;
-
-type Story = StoryObj<typeof meta>;
-
-export const Default: Story = {
+export const Default = meta.story({
   render: (args, { globals }) => (
     <ThemeToggleDemo
       {...args}
@@ -165,4 +161,4 @@ export const Default: Story = {
     await expect(status).toHaveTextContent('Preference: light');
     await expect(status).toHaveTextContent('resolved: light');
   },
-};
+});

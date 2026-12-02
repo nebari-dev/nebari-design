@@ -89,8 +89,17 @@ edits**: the component file, a `registry.json` entry, a story, and a test. The
 rules that are easy to get wrong:
 
 - **Location &amp; naming.** Component at `registry/nebari/ui/<name>.tsx`
-  (kebab-case). Story at `stories/<name>.stories.tsx` (CSF3), test at
+  (kebab-case). Story at `stories/<name>.stories.tsx`, test at
   `tests/<name>.test.tsx` — both top-level, never co-located.
+- **Stories are CSF 4.** Build meta with `preview.meta({...})` from
+  `../.storybook/preview` (the `definePreview` factory) and each story with
+  `meta.story({...})`. Do not write `satisfies Meta`, `StoryObj`, or
+  `export default meta`. A story-args type that adds story-only toggles goes
+  through `preview.type<{ args: NameStoryArgs }>().meta(...)`, because CSF 4
+  rejects meta `args` keys that are not real props. A standalone `argTypes`
+  object spread into meta uses `satisfies ArgTypes`, or `control: false`
+  widens to `boolean` and fails the type check. Tests read a story's
+  annotations from `Story.input` and its meta from `Story.meta.input`.
 - **Storybook controls.** `Default` is the interactive playground: define the
   documented prop surface in meta `argTypes`, keep its knobs live, and do not
   narrow its controls. Seed every knob in meta `args` — boolean, number, and
